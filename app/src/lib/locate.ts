@@ -115,6 +115,45 @@ export function matchInCells(cells: Cell[], p: LonLat, radius: number): Match {
   };
 }
 
+/**
+ * Aucune ligne dans le rayon : où est la voie la plus proche ?
+ * - `hors` : hors du réseau couvert (autre pays) ;
+ * - `loin` : la ligne la plus proche à moins de `max` mètres, ou aucune (`line` nul).
+ */
+export type Away = { kind: 'hors' } | { kind: 'loin'; line: LineCandidate | null; max: number };
+
+/** Portée de la recherche lointaine (m). */
+export const FAR_RADIUS = 25_000;
+
+/** Rectangle couvert par les données, d'après la liste des cases (avec une demi-case de marge). */
+export function coverage(cells: string[], perDegree: number): [number, number, number, number] | null {
+  let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+  for (const k of cells) {
+    const [x, y] = k.split('_').map(Number);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    w = Math.min(w, x);
+    s = Math.min(s, y);
+    e = Math.max(e, x + 1);
+    n = Math.max(n, y + 1);
+  }
+  if (w === Infinity) return null;
+  const pad = 0.5;
+  return [w / perDegree - pad, s / perDegree - pad, e / perDegree + pad, n / perDegree + pad];
+}
+
+/**
+ * Voie la plus proche quand aucune ligne n'est dans le rayon de recherche.
+ * `cells` : les cases connues autour du point (à une case près). Sans case autour et hors du rectangle
+ * couvert, le point est hors du réseau ; sans case autour mais dans le rectangle, aucune voie à moins de 20 km.
+ */
+export function awayFrom(cells: Cell[], p: LonLat, box: [number, number, number, number] | null): Away {
+  if (cells.length === 0) {
+    const inside = !!box && p[0] >= box[0] && p[0] <= box[2] && p[1] >= box[1] && p[1] <= box[3];
+    return inside ? { kind: 'loin', line: null, max: 20_000 } : { kind: 'hors' };
+  }
+  return { kind: 'loin', line: matchInCells(cells, p, FAR_RADIUS).lines[0] ?? null, max: FAR_RADIUS };
+}
+
 /** Rayon de recherche autour de la position : précision GPS + marge. */
 export function searchRadius(accuracy: number): number {
   const acc = Math.min(Math.max(accuracy, 3), 150);

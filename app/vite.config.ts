@@ -7,8 +7,28 @@ const base = process.env.BASE_PATH ?? '/';
 // Aperçu publié sur claude.ai (VITE_PREVIEW=1) : chemins relatifs, sans service worker ni dossier public.
 const preview = process.env.VITE_PREVIEW === '1';
 
+/**
+ * Réglage « Taille » (Compact, Normal, Grand) : chaque taille de texte en px des feuilles de style de l'appli
+ * devient calc(N px × --fs). --fs vaut 0,93, 1 ou 1,13 selon le réglage. Les champs de saisie ne descendent
+ * jamais sous leur taille d'origine : sous 16 px, l'iPhone zoome tout seul en entrant dans le champ.
+ */
+const echelleTexte = {
+  postcssPlugin: 'echelle-texte',
+  Rule(rule: { selector: string; walkDecls: (prop: string, cb: (d: { value: string }) => void) => void }) {
+    const champ = /input|select|textarea|field|comment|heure|search|champ/i.test(rule.selector);
+    rule.walkDecls('font-size', (d) => {
+      const m = /^(\d+(?:\.\d+)?)px$/.exec(d.value.trim());
+      if (!m) return;
+      const n = Number(m[1]);
+      const fs = `calc(${n}px * var(--fs, 1))`;
+      d.value = champ && n >= 16 ? `max(${n}px, ${fs})` : fs;
+    });
+  },
+};
+
 export default defineConfig({
   base: preview ? './' : base,
+  css: { postcss: { plugins: [echelleTexte] } },
   define: { __BUILD__: JSON.stringify(new Date().toISOString()) },
   build: {
     ...(preview ? { outDir: 'dist-preview', copyPublicDir: false } : {}),

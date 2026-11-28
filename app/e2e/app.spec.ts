@@ -124,6 +124,62 @@ test('aller au PK depuis ma position : distance le long de la ligne et sens', as
   await expect(sheet.locator('.route-line b')).toHaveText(/≈ 2,8 km/);
 });
 
+test('bouton « Aller au PK » de l’écran principal : sur ma ligne, ou sur une autre ligne choisie', async ({ page }) => {
+  await openApp(page);
+  await locate(page);
+  await page.getByRole('button', { name: 'Aller à un PK' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Aller au PK' });
+  await expect(sheet.locator('.allerpk-ligne')).toContainText('Ligne 830 000');
+  await sheet.locator('.pk-form input').first().fill('31');
+  await sheet.locator('.pk-form input').nth(1).fill('500');
+  await sheet.locator('.pk-form').getByRole('button').click();
+  await expect(page.locator('.sheet .target-pk')).toHaveText('PK 31+500');
+
+  // Sans position : on choisit la ligne par son numéro.
+  await page.reload();
+  await page.getByRole('button', { name: 'Aller à un PK' }).click();
+  await sheet.getByRole('searchbox').fill('830000');
+  await sheet.getByRole('button', { name: /Ligne 830 000/ }).click();
+  await sheet.locator('.pk-form input').first().fill('30');
+  await sheet.locator('.pk-form').getByRole('button').click();
+  await expect(page.locator('.sheet .target-pk')).toHaveText('PK 30+000');
+});
+
+test('loin des voies : à l’étranger « hors du réseau », en France la voie la plus proche et sa distance', async ({ page }) => {
+  // Casablanca : pas de « plus de 60 m », on est hors du réseau ferré français.
+  await openApp(page, { gps: { latitude: 33.57, longitude: -7.59 } });
+  await page.getByRole('button', { name: 'Me repérer' }).click();
+  await page.getByRole('button', { name: 'Utiliser cette position' }).click();
+  await expect(page.locator('.banner .banner-big')).toHaveText('Hors du réseau ferré français');
+  await expect(page.locator('.banner')).not.toContainText('60 m');
+
+  // Dans un champ à environ 1 km de la ligne 830 000.
+  const pres = pointAtPk('830000', 28.7);
+  await page.context().setGeolocation({ latitude: pres.latitude + 0.009, longitude: pres.longitude + 0.009, accuracy: 4 });
+  await page.getByRole('button', { name: 'Me repérer' }).click();
+  await page.getByRole('button', { name: 'Utiliser cette position' }).click();
+  await expect(page.locator('.banner .banner-big')).toHaveText(/^Voie la plus proche à \d/);
+  await expect(page.locator('.banner .banner-sub')).toContainText('Ligne');
+});
+
+test('réglage Taille : Compact, Normal, Grand changent texte et boutons, et restent après un rechargement', async ({ page }) => {
+  await openApp(page);
+  const hauteur = () => page.getByRole('button', { name: 'Me repérer' }).evaluate((b) => b.getBoundingClientRect().height);
+  const normal = await hauteur();
+  await page.getByRole('button', { name: /^Menu/ }).first().click();
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await menu.getByRole('radio', { name: 'Grand' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-taille', 'grand');
+  await menu.getByRole('button', { name: 'Fermer' }).click();
+  expect(await hauteur()).toBeGreaterThan(normal);
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-taille', 'grand');
+  await page.getByRole('button', { name: /^Menu/ }).first().click();
+  await menu.getByRole('radio', { name: 'Compact' }).click();
+  await menu.getByRole('button', { name: 'Fermer' }).click();
+  expect(await hauteur()).toBeLessThan(normal);
+});
+
 test('couches et fond de carte : les choix restent après un rechargement', async ({ page }) => {
   await openApp(page);
   await page.getByRole('button', { name: 'Couches et fond de carte' }).click();

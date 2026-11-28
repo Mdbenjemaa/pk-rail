@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
 import type { Manifest } from '../lib/data';
-import { fmtLine, fmtPk } from '../lib/format';
+import { fmtDist, fmtLine, fmtPk } from '../lib/format';
 import { lineChips, shortLineName } from '../lib/lineinfo';
+import type { Away } from '../lib/locate';
 import type { PkEstimate } from '../lib/pkfilter';
 import type { AwakeStatus } from '../lib/wakelock';
 import { PkCounter } from './PkCounter';
@@ -44,6 +45,40 @@ function MenuButton({ onMenu }: { onMenu: () => void }) {
   );
 }
 
+/**
+ * Aucune ligne dans le rayon : ce qu'on dit à l'agent.
+ * À l'étranger, on ne parle pas de « 60 m » : on dit qu'on est hors du réseau.
+ */
+function awayText(away: Away | null | undefined, radius: number, lines?: Manifest['lines'] | null, manual = false) {
+  if (away?.kind === 'hors') {
+    return {
+      eyebrow: 'Hors réseau',
+      big: 'Hors du réseau ferré français',
+      sub: manual ? 'PK Rail couvre seulement les lignes de France.' : 'PK Rail couvre seulement les lignes de France. Ta position reste affichée sur la carte.',
+    };
+  }
+  if (away?.kind === 'loin' && away.line) {
+    const name = lines?.[away.line.code]?.n;
+    return {
+      eyebrow: 'Aucune ligne ici',
+      big: `Voie la plus proche à ${fmtDist(away.line.dist)}`,
+      sub: `Ligne ${fmtLine(away.line.code)}${name ? ` · ${shortLineName(name)}` : ''}. Rapproche-toi des voies, ou appuie longuement sur la carte près des voies pour te placer.`,
+    };
+  }
+  if (away?.kind === 'loin') {
+    return {
+      eyebrow: 'Aucune ligne ici',
+      big: `Aucune voie ferrée à moins de ${fmtDist(away.max)}`,
+      sub: 'Appuie longuement sur la carte près des voies pour te placer.',
+    };
+  }
+  return {
+    eyebrow: 'Aucune ligne trouvée',
+    big: `Pas de ligne à moins de ${radius} m`,
+    sub: 'Rapproche-toi des voies, ou appuie longuement sur la carte près des voies pour te placer.',
+  };
+}
+
 /** Voie la plus proche sur la ligne retenue. */
 function nearestTrack(res: LocateResult) {
   const code = res.chosen?.code;
@@ -56,7 +91,9 @@ function LiveBanner({
   followPk,
   issue,
   awake,
+  lines,
 }: {
+  lines: Manifest['lines'] | null;
   res: LocateResult | null;
   followPk: PkEstimate | null;
   issue: string | null;
@@ -113,7 +150,7 @@ function LiveBanner({
           </div>
         </>
       ) : live && !chosen ? (
-        <div className="banner-wait">Aucune ligne à moins de {live.radius} m</div>
+        <div className="banner-wait">{awayText(live.away, live.radius, lines).big}</div>
       ) : (
         <div className="banner-wait">{issue ? 'PK indisponible ici' : 'Recherche du GPS…'}</div>
       )}
@@ -132,7 +169,7 @@ function LiveBanner({
 /** Bandeau du haut : le PK en très gros, la ligne, la voie et les caractéristiques utiles. */
 export function Banner(p: Props) {
   const { state } = p;
-  if (p.following) return <LiveBanner res={state.phase === 'result' ? state : null} followPk={p.followPk} issue={p.followIssue} awake={p.awake} />;
+  if (p.following) return <LiveBanner res={state.phase === 'result' ? state : null} followPk={p.followPk} issue={p.followIssue} awake={p.awake} lines={p.manifest?.lines ?? null} />;
 
   if (state.phase === 'acquiring') {
     const { fix } = state;
@@ -177,10 +214,11 @@ export function Banner(p: Props) {
   const name = chosen ? (p.manifest?.lines[chosen.code]?.n ?? doc?.name) : null;
   const track = nearestTrack(state);
   const chips = chosen && doc ? lineChips(doc, chosen.pk) : [];
+  const far = chosen ? null : awayText(state.away, radius, p.manifest?.lines, mode === 'manuel');
   return (
     <header className="banner">
       <div className="banner-row">
-        <span className="banner-eyebrow">{chosen ? `Ligne ${fmtLine(chosen.code)}` : 'Aucune ligne trouvée'}</span>
+        <span className="banner-eyebrow">{chosen ? `Ligne ${fmtLine(chosen.code)}` : far?.eyebrow}</span>
         <span className="banner-pills">
           {mode === 'manuel' ? <span className="pill-dark">Placé à la main</span> : <GpsPill accuracy={fix.accuracy} />}
           <MenuButton onMenu={p.onMenu} />
@@ -209,10 +247,8 @@ export function Banner(p: Props) {
         </button>
       ) : (
         <div className="banner-main">
-          <div className="banner-big">Pas de ligne à moins de {radius} m</div>
-          <div className="banner-sub wrap">
-            Rapproche-toi des voies, ou appuie longuement sur la carte près des voies pour te placer.
-          </div>
+          <div className="banner-big">{far?.big}</div>
+          <div className="banner-sub wrap">{far?.sub}</div>
         </div>
       )}
     </header>

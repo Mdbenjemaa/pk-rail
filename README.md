@@ -17,12 +17,13 @@ sans corrections de PK.
 
 | Fonction | Ce qu'elle fait |
 | --- | --- |
-| Me repérer | Écoute le GPS jusqu'à 12 s, rattache la position à la ligne la plus proche et donne le PK, la vitesse, l'électrification, les signaux, PN, gares et tunnels autour. Appui long sur la carte : « me placer ici ». Si deux lignes sont proches, on choisit la sienne dans « Autres lignes ici » (toucher le PK). |
+| Me repérer | Écoute le GPS jusqu'à 12 s, rattache la position à la ligne la plus proche et donne le PK, la vitesse, l'électrification, les signaux, PN, gares et tunnels autour. Appui long sur la carte : « me placer ici ». Si deux lignes sont proches, on choisit la sienne dans « Autres lignes ici » (toucher le PK). Loin des voies, l'appli donne la voie la plus proche et sa distance (jusqu'à 25 km) ; à l'étranger, elle dit « Hors du réseau ferré français ». |
 | Suivre le PK en direct | Gros compteur PK au mètre qui défile en avançant, à pied comme en véhicule (lissage du GPS, sens ▲/▼ des PK, reste sur la ligne suivie aux bifurcations). La carte reste libre et revient sur toi avec « Recentrer ». L'écran reste allumé. |
-| Aller au PK | Taper un PK (champs km + m), le voir sur la carte, la distance depuis ta position, les accès proches et l'itinéraire en voiture (Google Maps). |
+| Aller au PK | Bouton « Aller au PK » sur la carte : la ligne où tu es (ou une autre, par son numéro ou son nom), puis le PK (champs km + m) ; le voir sur la carte, la distance depuis ta position, les accès proches et l'itinéraire en voiture (Google Maps). |
 | Recherche | Gare, code de ligne (toutes les lignes, même sans gare : la carte montre la ligne entière), ou ligne + PK (« 830000 45+200 »), ou un PK seul sur la ligne où tu es. |
 | Sans réseau | L'appli garde sur le téléphone ce qui a été consulté : les données PK sur au moins 20 km autour de chaque repérage, et les morceaux de carte des voies déjà affichés. Repérage, suivi du PK et carte des voies marchent donc sans réseau là où on est déjà passé. |
 | Mes accès | Importer une carte d'accès : fichier KML/KMZ/GeoJSON ou lien Google My Maps (y compris le lien court maps.app.goo.gl du bouton Partager). Chaque accès reçoit sa ligne et son PK. Gardé uniquement sur le téléphone. |
+| Taille | Menu › Taille du texte et des boutons : Compact (plus de choses à l'écran), Normal, ou Grand (soleil, gants). Le zoom à deux doigts reste possible. |
 | Couches | Signaux, PN, gares, quais, voies, tunnels, sous-stations, bornes, caractéristiques de ligne ; fond plan, photo aérienne ou aucun. |
 | Signaux dessinés | Carrés, sémaphores, carrés violets, avertissements, mirlitons, TIV avec leur vitesse, pancartes Z et R, chevrons, sectionnement, REV, coupez courant, baissez panto, fin de caténaire… apparaissent sur la carte avec leur vrai dessin (bibliothèque signalisation-rfn-svg) ; en touchant un signal, sa fiche le montre en grand. Les signaux sans dessin connu restent des pastilles de couleur. |
 

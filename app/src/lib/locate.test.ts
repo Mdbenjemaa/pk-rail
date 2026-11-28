@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Cell, LineDoc } from './data';
 import { fmtDist, fmtLine, fmtPk } from './format';
 import { combine } from './gps';
-import { cellsAround, matchInCells, pickFollowLine, pickLine, searchRadius } from './locate';
+import { awayFrom, cellsAround, coverage, matchInCells, pickFollowLine, pickLine, searchRadius } from './locate';
 import { aroundPk, sectionAt } from './nearby';
 
 const DATA = 'public/data';
@@ -131,5 +131,25 @@ describe('pickFollowLine', () => {
   });
   it('prend la meilleure ligne quand la ligne suivie n’est plus proche', () => {
     expect(pickFollowLine([cand('B', 3)], 'A', 5)?.code).toBe('B');
+  });
+});
+
+describe('aucune ligne proche', () => {
+  const manifest = JSON.parse(readFileSync(`${DATA}/manifest.json`, 'utf8')) as { cells: string[]; cellsPerDegree: number };
+  const box = coverage(manifest.cells, manifest.cellsPerDegree);
+
+  it('à l’étranger (Casablanca) : hors du réseau, pas « 60 m »', () => {
+    const p: [number, number] = [-7.59, 33.57];
+    expect(awayFrom(cellsFor(p[0], p[1], 20000), p, box)).toEqual({ kind: 'hors' });
+  });
+
+  it('en France, loin des voies : donne la voie la plus proche et sa distance', () => {
+    // Point au sud-est de Paris, entre deux lignes.
+    const p: [number, number] = [2.5, 48.6];
+    const away = awayFrom(cellsFor(p[0], p[1], 30000), p, box);
+    expect(away.kind).toBe('loin');
+    if (away.kind !== 'loin' || !away.line) throw new Error('ligne attendue');
+    expect(away.line.dist).toBeGreaterThan(0);
+    expect(away.line.dist).toBeLessThan(25000);
   });
 });

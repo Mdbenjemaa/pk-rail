@@ -6,7 +6,10 @@ import { registerSW } from 'virtual:pwa-register';
 import { captureInstallPrompt } from './lib/install';
 import { updateReady } from './lib/update';
 import { fitStandaloneHeight } from './lib/viewport';
+import { appliquerTaille, lireTaille } from './lib/taille';
 
+// Taille du texte et des boutons (Compact, Normal, Grand) : avant le premier affichage.
+appliquerTaille(lireTaille(), false);
 captureInstallPrompt();
 // iPhone, appli installée : pas de bande vide en bas de l'écran.
 fitStandaloneHeight();

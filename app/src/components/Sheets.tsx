@@ -1,4 +1,5 @@
 import { PREVIEW } from '../lib/env';
+import { appliquerTaille, lireTaille, TAILLES, type Taille } from '../lib/taille';
 import { useState } from 'react';
 import type { Point } from 'geojson';
 import type { MapGeoJSONFeature } from 'maplibre-gl';
@@ -304,9 +305,11 @@ export function InfoSheet(p: { manifest: Manifest | null; onClose: () => void })
   return (
     <Modal title="À propos" onClose={p.onClose}>
       <div className="warn-box">
-        <b>Aide au repérage uniquement.</b> Ne remplace jamais les documents officiels (renseignements techniques, consignes,
-        avis), l’annonce, la protection ou les échanges avec l’agent circulation. Positions, PK et signaux peuvent être
-        approximatifs, incomplets ou périmés.
+        <b>Aide au repérage, jamais une référence de sécurité.</b> PK et signaux sont calculés à partir de données ouvertes
+        (SNCF Réseau, OpenStreetMap) : ils peuvent être approximatifs, incomplets ou périmés. Ne t’en sers pas pour une
+        annonce, une protection de chantier ou une manœuvre. L’appli ne remplace jamais les documents officiels
+        (renseignements techniques, consignes, avis) ni les échanges avec l’agent circulation : vérifie toujours sur le
+        terrain.
       </div>
       <h3>Installer sur l’écran d’accueil</h3>
       <InstallSteps mode={installMode()} />
@@ -416,7 +419,7 @@ export function Disclaimer({ onAccept }: { onAccept: () => void }) {
       <div className="modal">
         <div className="modal-body">
           <h2>PK Rail</h2>
-          <p>Pour savoir où tu es sur le réseau : ligne, PK, gares, PN, tunnels, signaux autour de toi.</p>
+          <p>Ta ligne, ton PK et ce qui t’entoure : gares, PN, tunnels, signaux.</p>
           {PREVIEW && (
             <p>
               <b>Version d’essai :</b> ici le GPS et les fonds plan et photo sont bloqués. Cherche une gare, puis appuie
@@ -424,10 +427,10 @@ export function Disclaimer({ onAccept }: { onAccept: () => void }) {
             </p>
           )}
           <div className="warn-box">
-            <b>Aide au repérage, jamais une référence de sécurité.</b> PK et signaux calculés à partir de données ouvertes (SNCF
-            Réseau, OpenStreetMap) : ils peuvent être faux, incomplets ou périmés. Ne t’en sers pas pour une annonce, une
-            protection de chantier ou une manœuvre ; vérifie toujours sur le terrain et dans les documents officiels.
+            <b>Aide au repérage, jamais une référence de sécurité.</b> Les données peuvent être fausses ou périmées : vérifie
+            toujours sur le terrain.
           </div>
+          <p className="muted small">Le détail est dans Menu › À propos.</p>
           <button className="btn primary wide" onClick={onAccept}>
             J’ai compris
           </button>
@@ -567,6 +570,7 @@ export function MenuSheet(p: {
   onSignalements: () => void;
   onClose: () => void;
 }) {
+  const [taille, setTaille] = useState<Taille>(lireTaille);
   const mode = useInstallMode();
   return (
     <Modal title="Menu" onClose={p.onClose}>
@@ -581,6 +585,24 @@ export function MenuSheet(p: {
       <p className="muted small">
         Nuit : appli et carte sombres, pour travailler de nuit sans être ébloui. Auto suit le mode sombre du téléphone.
       </p>
+      <div className="field-label">Taille du texte et des boutons</div>
+      <div className="seg seg-3" role="radiogroup" aria-label="Taille du texte et des boutons">
+        {TAILLES.map(([v, l]) => (
+          <button
+            key={v}
+            role="radio"
+            aria-checked={taille === v}
+            className={`seg-btn ${taille === v ? 'on' : ''}`}
+            onClick={() => {
+              setTaille(v);
+              appliquerTaille(v);
+            }}
+          >
+            {l}
+          </button>
+        ))}
+      </div>
+      <p className="muted small">Compact montre plus de choses à l’écran ; Grand se lit mieux en plein soleil ou avec des gants.</p>
       {p.located && (
         <button className="menu-row" onClick={p.onClear}>
           <Icon name="close" size={22} />

@@ -161,7 +161,7 @@ export function SignalerSheet(p: {
 
       {error && <p className="error">{error}</p>}
       {!type && p.lieu && <p className="muted small">Choisis le type d’anomalie pour pouvoir envoyer.</p>}
-      <div className="sig-actions">
+      <div className="sig-actions fixe">
         <button className="btn primary wide" disabled={!p.lieu || !type || busy} onClick={() => void save(true)}>
           Envoyer
         </button>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import type { FeatureCollection } from 'geojson';
 import type { MapGeoJSONFeature } from 'maplibre-gl';
 import { ActionBar } from './components/ActionBar';
+import { AllerPkSheet } from './components/AllerPk';
 import { AutourScreen, type AutourTab } from './components/AutourScreen';
 import { Banner } from './components/Banner';
 import { AroundCard, ErrorCard, HintCard, NextCard } from './components/Cards';
@@ -28,22 +29,49 @@ import { setUpdateGate } from './lib/update';
 import { setCourse, startCompass } from './lib/heading';
 import { fmtLine, fmtPk } from './lib/format';
 import { decodeGeom, parsePk, pkRange, positionsAtPk } from './lib/pk';
-import { dataUpdate, keepAround, loadCell, loadLine, loadManifest, OFFLINE_MESSAGE, type Manifest } from './lib/data';
+import { cellsNear, dataUpdate, keepAround, loadCell, loadLine, loadManifest, OFFLINE_MESSAGE, type Manifest } from './lib/data';
 import { distance, type LonLat } from './lib/geo';
 import { acquire, follow, geoErrorMessage, type Acquisition, type Fix } from './lib/gps';
 import { accesOnLine, aroundHere } from './lib/lineinfo';
 import { PkFilter, type PkEstimate } from './lib/pkfilter';
 import { keepScreenOn, type AwakeStatus } from './lib/wakelock';
 import { DEFAULT_FILTERS, type FilterKey, type Filters } from './lib/layers';
-import { cellsAround, matchInCells, pickFollowLine, pickLine, searchRadius, type LineCandidate } from './lib/locate';
+import {
+  awayFrom,
+  cellsAround,
+  coverage,
+  matchInCells,
+  pickFollowLine,
+  pickLine,
+  searchRadius,
+  type Away,
+  type LineCandidate,
+} from './lib/locate';
 import { loadPref, meFeatures, savePref } from './lib/me';
 import { MapView, type FocusRequest } from './map/MapView';
 import { PREVIEW } from './lib/env';
 import type { Basemap } from './map/style';
 
-type Panel = 'none' | 'filters' | 'info' | 'menu' | 'search' | 'autour' | 'acces' | 'signaler' | 'signalements';
+type Panel = 'none' | 'allerpk' | 'filters' | 'info' | 'menu' | 'search' | 'autour' | 'acces' | 'signaler' | 'signalements';
 
 const darkQuery = () => (typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null);
+
+/** Dernière recherche de la voie la plus proche (pendant le suivi, refaite tous les 300 m). */
+let awayCache: { at: LonLat; away: Away | null } | null = null;
+
+/** Aucune ligne dans le rayon : voie la plus proche (jusqu'à 25 km), ou hors du réseau. */
+async function farAway(m: Manifest, p: LonLat, known: Set<string>): Promise<Away | null> {
+  if (awayCache && distance(awayCache.at, p) < 300) return awayCache.away;
+  try {
+    const cells = (await Promise.all(cellsNear(p, m.cellsPerDegree).map((k) => loadCell(k, known)))).filter((x) => x !== null);
+    const away = awayFrom(cells, p, coverage(m.cells, m.cellsPerDegree));
+    awayCache = { at: p, away };
+    return away;
+  } catch {
+    // Sans réseau : on garde le message simple (« pas de ligne à moins de … m »).
+    return null;
+  }
+}
 
 /** PK Rail : se repérer sur le réseau (ligne et PK), suivre le PK en direct, aller à un PK, voir ses accès. */
 export default function App() {
@@ -237,7 +265,8 @@ export default function App() {
         (forcedCode && match.lines.find((l) => l.code === forcedCode)) ||
         (mode === 'suivi' ? pickFollowLine(match.lines, prefer, fix.accuracy) : pickLine(match.lines));
       const doc = chosen ? await loadLine(chosen.code).catch(() => null) : null;
-      setLoc({ phase: 'result', fix, mode, radius, match, chosen: chosen ?? null, doc });
+      const away = chosen ? null : await farAway(m, fix.lonlat, known);
+      setLoc({ phase: 'result', fix, mode, radius, match, chosen: chosen ?? null, doc, away });
       setMe(meFeatures(fix.lonlat, fix.accuracy, chosen?.point ?? null, mode !== 'manuel'));
       if (recenter) focusOn(fix.lonlat, mode === 'suivi' ? undefined : 17);
       // Données autour gardées sur le téléphone (une fois tous les 3 km, ou une minute après un échec) :
@@ -701,6 +730,10 @@ export default function App() {
               <Icon name="dots" size={22} />
             </button>
           )}
+          <button className="tool-btn" onClick={() => setPanel('allerpk')} aria-label="Aller à un PK">
+            <Icon name="pin" />
+            <span>Aller au PK</span>
+          </button>
           <button className="tool-btn" onClick={() => setPanel('filters')} aria-label="Couches et fond de carte">
             <Icon name="layers" />
             <span>Couches</span>
@@ -731,6 +764,9 @@ export default function App() {
         />
       </div>
 
+      {panel === 'allerpk' && (
+        <AllerPkSheet manifest={manifest} currentLine={chosenCode} onGo={(code, text) => void goToPk(code, text)} onClose={() => setPanel('none')} />
+      )}
       {panel === 'search' && (
         <SearchScreen
           manifest={manifest}

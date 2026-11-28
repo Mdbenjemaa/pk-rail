@@ -1,6 +1,6 @@
 import type { LineDoc } from '../lib/data';
 import type { Fix } from '../lib/gps';
-import type { LineCandidate, Match } from '../lib/locate';
+import type { Away, LineCandidate, Match } from '../lib/locate';
 
 /** Où en est le repérage : rien, GPS en cours, erreur, ou position rattachée à une ligne. */
 export type LocateState =
@@ -17,6 +17,8 @@ export interface LocateResult {
   match: Match;
   chosen: LineCandidate | null;
   doc: LineDoc | null;
+  /** Aucune ligne dans le rayon : voie la plus proche plus loin, ou hors du réseau (nul si inconnu). */
+  away?: Away | null;
 }
 
 export type Theme = 'auto' | 'jour' | 'nuit';

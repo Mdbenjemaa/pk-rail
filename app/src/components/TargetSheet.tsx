@@ -29,7 +29,7 @@ export function NavLinks({ at }: { at: LonLat }) {
   return (
     <div className="nav-links">
       {navLinks(at).map((l) => (
-        <a key={l.label} className="btn btn-nav" href={l.href} target="_blank" rel="noopener noreferrer">
+        <a key={l.label} className="btn primary btn-nav" href={l.href} target="_blank" rel="noopener noreferrer">
           {l.label}
         </a>
       ))}
