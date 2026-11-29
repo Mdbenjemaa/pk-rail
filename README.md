@@ -54,6 +54,33 @@ d'OpenStreetMap.
 L'import d'un lien Google My Maps passe par la fonction serveur `mymaps` du projet Supabase de Repère Rail (le
 navigateur ne peut pas lire Google directement). C'est le seul appel à un serveur : tout le reste est statique.
 
+## Applis iPhone et Android (Capacitor)
+
+Le même code, placé dans une coque native avec [Capacitor 8](https://capacitorjs.com). Le site web ne change pas.
+
+```bash
+cd app
+npm run build:natif    # version appli dans dist-natif : chemins relatifs, sans service worker, données embarquées
+npx cap sync           # copie dans ios/ et android/
+npx cap open ios       # Xcode 26 (Mac)
+npx cap open android   # Android Studio, ou : cd android && ./gradlew assembleDebug
+```
+
+- **Données embarquées** (66 Mo) : tout marche sans réseau dès l'installation, sauf le fond de carte. La carte des
+  voies est découpée en morceaux de 256 Ko (`scripts/carte-natif.mjs`), car le serveur local de Capacitor sous Android
+  ne fait pas les lectures partielles.
+- **`src/lib/natif.ts`** : stockage durable (chaque écriture de localStorage est recopiée dans les préférences
+  natives et remise en place au lancement), GPS natif, boussole native (CoreLocation sur iPhone), écran allumé pendant
+  le suivi, partage des photos des signalements. Rien de tout cela n'est chargé sur le site (`NATIF` vaut false).
+- Dans l'appli : pas de bandeau ni de mode d'emploi « Installer », pas de « Recharger l'appli » ; les données se
+  mettent à jour avec l'appli.
+- **Autorisations** : position pendant l'utilisation seulement (jamais en arrière-plan), appareil photo et photos
+  pour les signalements. Fichier de confidentialité iOS : `ios/App/App/PrivacyInfo.xcprivacy` (aucune donnée collectée).
+- **Essai automatique** (`.github/workflows/natif.yml`, à chaque envoi sur la branche `natif`) : appli iPhone compilée
+  et lancée dans le simulateur (macOS), APK Android lancé dans l'émulateur, avec position simulée à Lieusaint ;
+  captures et journaux dans la branche `natif-captures`.
+- Icônes et écrans de démarrage : `assets/icon.svg`, puis `npx @capacitor/assets generate`.
+
 ## Publication
 
 ```bash

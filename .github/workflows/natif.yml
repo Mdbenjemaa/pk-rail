@@ -18,8 +18,15 @@ concurrency:
 
 jobs:
   ios:
-    runs-on: macos-15
+    # Plusieurs machines macOS : le simulateur dépend de la carte graphique virtuelle de la machine.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-26, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
+    env:
+      CAPT: ios-${{ matrix.runner }}
     defaults:
       run:
         working-directory: app
@@ -47,12 +54,12 @@ jobs:
       - name: Outil de toucher pour le simulateur (idb)
         continue-on-error: true
         run: |
-          brew tap facebook/fb >/dev/null && brew install idb-companion >/dev/null
+          brew tap facebook/fb >/dev/null; brew trust facebook/fb || true; brew install facebook/fb/idb-companion
           pip3 install --break-system-packages fb-idb >/dev/null || pip3 install fb-idb >/dev/null
           idb --help >/dev/null && echo "idb prêt"
       - name: Lancement dans le simulateur
         run: |
-          mkdir -p ../captures/ios
+          mkdir -p ../captures/$CAPT
           UDID=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys
           d=json.load(sys.stdin)['devices']
@@ -67,11 +74,11 @@ jobs:
           xcrun simctl privacy "$UDID" grant location fr.pkrail.app || true
           xcrun simctl location "$UDID" set 48.64362,2.56256 || true
           bash ../.github/scripts/essai-ios.sh "$UDID"
-          xcrun simctl list devices | grep Booted > ../captures/ios/appareil.txt
+          xcrun simctl list devices | grep Booted > ../captures/$CAPT/appareil.txt
       - name: Captures dans la branche natif-captures
         if: always()
         working-directory: .
-        run: bash .github/scripts/garder-captures.sh ios
+        run: bash .github/scripts/garder-captures.sh "$CAPT"
 
   android:
     runs-on: ubuntu-latest

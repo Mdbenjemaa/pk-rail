@@ -29,7 +29,7 @@ if hits:
     print((x1 + x2) // 2, (y1 + y2) // 2)
 PY
 }
-for texte in "j’ai compris" "me repérer" "utiliser cette position"; do
+for texte in "compris" "me repérer" "utiliser cette position"; do
   pos=$(toucher "$texte")
   echo "$texte -> $pos"
   [ -n "$pos" ] && adb shell input tap $pos

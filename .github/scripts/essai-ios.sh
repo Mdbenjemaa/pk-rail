@@ -3,7 +3,7 @@
 # « Utiliser cette position », avec des captures à chaque étape. Les touchers passent par idb (Meta).
 set -u
 UDID="$1"
-out=../captures/ios
+out=../captures/${CAPT:-ios}
 mkdir -p "$out"
 xcrun simctl spawn "$UDID" log stream --style compact --predicate 'process == "App" AND (subsystem == "com.apple.WebKit" OR eventMessage CONTAINS "⚡")' > "$out/journal.txt" 2>&1 &
 LOGPID=$!
@@ -30,7 +30,7 @@ PY
 }
 if command -v idb >/dev/null; then
   n=2
-  for texte in "j’ai compris" "me repérer" "utiliser cette position"; do
+  for texte in "compris" "me repérer" "utiliser cette position"; do
     pos=$(toucher "$texte")
     echo "$texte -> $pos"
     [ -n "$pos" ] && idb ui tap $pos --udid "$UDID"
