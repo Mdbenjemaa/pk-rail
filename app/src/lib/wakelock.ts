@@ -1,4 +1,7 @@
-/** Garde l'écran allumé pendant le suivi (Wake Lock). */
+/** Garde l'écran allumé pendant le suivi (Wake Lock ; plugin natif dans les applis). */
+import { NATIF } from './env';
+import { ecranAllume } from './natif';
+
 export type AwakeStatus = 'on' | 'off' | 'unsupported';
 
 interface Sentinel extends EventTarget {
@@ -6,6 +9,14 @@ interface Sentinel extends EventTarget {
 }
 
 export function keepScreenOn(onStatus: (s: AwakeStatus) => void): () => void {
+  if (NATIF) {
+    let actif = true;
+    void ecranAllume(true).then((ok) => actif && onStatus(ok ? 'on' : 'unsupported'));
+    return () => {
+      actif = false;
+      void ecranAllume(false);
+    };
+  }
   const wl = (navigator as Navigator & { wakeLock?: { request: (t: 'screen') => Promise<Sentinel> } }).wakeLock;
   if (!wl?.request) {
     onStatus('unsupported');

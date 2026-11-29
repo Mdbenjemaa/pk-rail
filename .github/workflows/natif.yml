@@ -1,0 +1,112 @@
+# Applis natives de PK Rail (Capacitor) : construit l'appli iPhone (simulateur, sans signature) et l'appli Android,
+# les lance avec une position près des voies (Lieusaint-Moissy, ligne 830 000) et garde des captures d'écran
+# et les journaux dans la branche « natif-captures ». Rien n'est publié dans les stores ici.
+name: Applis natives (essai)
+
+on:
+  push:
+    branches: [natif]
+    paths: ['app/**', '.github/workflows/natif.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: natif
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Xcode 26
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
+      - run: npm ci
+      - name: Construction de l'appli (version native)
+        run: npm run build:natif && npx cap sync ios
+      - name: Compilation pour le simulateur
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Lancement dans le simulateur
+        run: |
+          mkdir -p ../captures/ios
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          ok=[(r,x) for r,l in d.items() if 'iOS' in r for x in l if x['name'].startswith('iPhone') and 'Pro Max' in x['name']]
+          ok=ok or [(r,x) for r,l in d.items() if 'iOS' in r for x in l if x['name'].startswith('iPhone')]
+          ok.sort(key=lambda t: t[0])
+          print(ok[-1][1]['udid'])")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          APP=$(find build/Build/Products -name 'App.app' -maxdepth 3 | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant location fr.pkrail.app || true
+          xcrun simctl location "$UDID" set 48.64362,2.56256 || true
+          xcrun simctl spawn "$UDID" log stream --style compact --predicate 'process == "App"' > ../captures/ios/journal.txt 2>&1 &
+          xcrun simctl launch "$UDID" fr.pkrail.app
+          sleep 12
+          xcrun simctl io "$UDID" screenshot ../captures/ios/1-lancement.png
+          sleep 3
+          kill %1 || true
+          xcrun simctl list devices | grep Booted > ../captures/ios/appareil.txt
+      - name: Captures dans la branche natif-captures
+        if: always()
+        working-directory: .
+        run: bash .github/scripts/garder-captures.sh ios
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: Construction de l'appli (version native)
+        run: npm run build:natif && npx cap sync android
+      - name: Compilation (APK de test)
+        run: cd android && ./gradlew assembleDebug --no-daemon
+      - name: KVM pour l'émulateur
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Lancement dans l'émulateur
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          working-directory: app
+          script: bash ../.github/scripts/essai-android.sh
+      - name: Captures dans la branche natif-captures
+        if: always()
+        working-directory: .
+        run: bash .github/scripts/garder-captures.sh android

@@ -1,5 +1,5 @@
 import { FetchSource, type RangeResponse, type Source } from 'pmtiles';
-import { PREVIEW } from './env';
+import { NATIF, PREVIEW } from './env';
 
 /** Dossier des données, relatif à l'adresse de l'appli (marche aussi dans un sous-dossier). */
 export const DATA_URL = new URL(`${import.meta.env.BASE_URL}data/`, location.href).href;
@@ -257,7 +257,8 @@ export function cellsNear(p: [number, number], perDegree: number): string[] {
  * proches) : le repérage et le suivi continuent dans les zones sans réseau (tranchées, tunnels, campagne).
  */
 export async function keepAround(p: [number, number], lineCodes: string[]): Promise<boolean> {
-  if (PREVIEW || (typeof navigator !== 'undefined' && navigator.onLine === false)) return false;
+  // Aperçu et applis natives : toutes les données sont déjà là.
+  if (PREVIEW || NATIF || (typeof navigator !== 'undefined' && navigator.onLine === false)) return false;
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   // Économiseur de données demandé : on ne télécharge rien d'avance.
   if (conn?.saveData) return true;
@@ -352,8 +353,9 @@ export class RailTilesSource implements Source {
 }
 
 /**
- * Aperçu : le fichier PMTiles est découpé en morceaux de taille fixe (data/rail/NNN.<ext>),
- * chargés à la demande, car l'hébergeur de l'aperçu ne garantit pas les lectures partielles.
+ * Aperçu et applis natives : le fichier PMTiles est découpé en morceaux de taille fixe (data/rail/NNN.<ext>),
+ * chargés à la demande, car ni l'hébergeur de l'aperçu ni le serveur local de Capacitor (Android) ne font
+ * correctement les lectures partielles. Les morceaux lus les plus anciens sont oubliés au-delà de 64.
  */
 export class ChunkedSource implements Source {
   private readonly base: string;
@@ -388,6 +390,14 @@ export class ChunkedSource implements Source {
           this.chunks.delete(i);
           throw e;
         });
+      this.chunks.set(i, p);
+      if (this.chunks.size > 64) {
+        const oldest = this.chunks.keys().next().value;
+        if (oldest !== undefined && oldest !== i) this.chunks.delete(oldest);
+      }
+    } else {
+      // Morceau relu : il redevient le plus récent.
+      this.chunks.delete(i);
       this.chunks.set(i, p);
     }
     return p;

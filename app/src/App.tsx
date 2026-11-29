@@ -49,7 +49,7 @@ import {
 } from './lib/locate';
 import { loadPref, meFeatures, savePref } from './lib/me';
 import { MapView, type FocusRequest } from './map/MapView';
-import { PREVIEW } from './lib/env';
+import { NATIF, PREVIEW } from './lib/env';
 import type { Basemap } from './map/style';
 
 type Panel = 'none' | 'allerpk' | 'filters' | 'info' | 'menu' | 'search' | 'autour' | 'acces' | 'signaler' | 'signalements';
@@ -878,7 +878,7 @@ export default function App() {
         />
       )}
       {panel === 'info' && <InfoSheet manifest={manifest} onClose={() => setPanel('none')} />}
-      {ack && !PREVIEW && panel === 'none' && !following && <InstallBanner />}
+      {ack && !PREVIEW && !NATIF && panel === 'none' && !following && <InstallBanner />}
       {!ack && (
         <Disclaimer
           onAccept={() => {

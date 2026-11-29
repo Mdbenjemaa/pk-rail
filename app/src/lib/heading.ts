@@ -7,6 +7,9 @@
  *
  * Aussi : l'orientation de la carte (pour l'aiguille du bouton boussole).
  */
+import { NATIF } from './env';
+import { demarrerBoussole } from './natif';
+
 type Listener = (h: number | null) => void;
 
 /** État de la boussole, pour expliquer à l'agent pourquoi rien ne tourne. */
@@ -127,6 +130,10 @@ function listen() {
  * boussole) : sur iPhone, l'autorisation ne peut être demandée qu'à ce moment-là.
  */
 export function startCompass(): void {
+  if (NATIF) {
+    startNativeCompass();
+    return;
+  }
   if (typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) {
     setState('unsupported');
     return;
@@ -149,6 +156,27 @@ export function startCompass(): void {
     (r) => (r === 'granted' ? listen() : setState('denied')),
     () => setState('denied'),
   );
+}
+
+/** Appli native : le cap vient du capteur (CoreLocation sur iPhone), demandé une seule fois. */
+function startNativeCompass(): void {
+  if (state === 'asking' || state === 'waiting' || state === 'ok') return;
+  setState('asking');
+  void demarrerBoussole((h) => {
+    compass = { h: smoothAngle(compass ? compass.h : null, h, 0.3), t: Date.now() };
+    setState('ok');
+    emit();
+  }).then((r) => {
+    if (r === 'denied') setState('denied');
+    else if (r === 'unsupported') setState('unsupported');
+    else if (state === 'asking') {
+      setState('waiting');
+      setInterval(() => emit(), 1000);
+      setTimeout(() => {
+        if (state === 'waiting') setState('unsupported');
+      }, NO_SENSOR_MS);
+    }
+  });
 }
 
 /** Direction de déplacement donnée par le GPS (prise seulement en véhicule). */

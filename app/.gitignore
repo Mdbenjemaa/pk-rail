@@ -4,3 +4,5 @@ dist
 .DS_Store
 e2e-results
 playwright-report
+dist-natif
+dist-preview

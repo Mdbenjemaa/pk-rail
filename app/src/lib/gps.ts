@@ -1,3 +1,4 @@
+import { geo } from './natif';
 import type { LonLat } from './geo';
 
 export interface Fix {
@@ -73,15 +74,16 @@ export function acquire(
   const start = Date.now();
 
   let lastError: GeolocationPositionError | null = null;
+  const g = geo();
   const promise = new Promise<Fix>((resolve, reject) => {
-    if (!('geolocation' in navigator)) {
+    if (!g) {
       reject(new Error('Ce navigateur ne donne pas accès au GPS.'));
       return;
     }
     let settled = false;
     const stop = () => {
       settled = true;
-      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+      if (watchId !== null) g.clearWatch(watchId);
       if (timer) clearTimeout(timer);
     };
     const done = () => {
@@ -92,7 +94,7 @@ export function acquire(
       else reject(lastError ?? new Error('Aucune position reçue. Vérifie que la localisation est activée.'));
     };
     finish = done;
-    watchId = navigator.geolocation.watchPosition(
+    watchId = g.watchPosition(
       (pos) => {
         if (settled) return;
         const { longitude: lon, latitude: lat, accuracy } = pos.coords;
@@ -141,7 +143,9 @@ export function toFix(
 
 /** Suivi en continu (marche le long des voies). */
 export function follow(onFix: (f: Fix) => void, onError: (e: GeolocationPositionError) => void): () => void {
-  const id = navigator.geolocation.watchPosition(
+  const g = geo();
+  if (!g) return () => undefined;
+  const id = g.watchPosition(
     (pos) => {
       const fix = toFix(pos);
       if (fix) onFix(fix);
@@ -149,5 +153,5 @@ export function follow(onFix: (f: Fix) => void, onError: (e: GeolocationPosition
     onError,
     { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 },
   );
-  return () => navigator.geolocation.clearWatch(id);
+  return () => g.clearWatch(id);
 }

@@ -7,7 +7,10 @@ import { captureInstallPrompt } from './lib/install';
 import { updateReady } from './lib/update';
 import { fitStandaloneHeight } from './lib/viewport';
 import { appliquerTaille, lireTaille } from './lib/taille';
+import { demarrerNatif, preparerStockage } from './lib/natif';
 
+// Applis natives : réglages et données gardés côté natif, remis en place avant le premier affichage.
+await preparerStockage();
 // Taille du texte et des boutons (Compact, Normal, Grand) : avant le premier affichage.
 appliquerTaille(lireTaille(), false);
 captureInstallPrompt();
@@ -34,3 +37,4 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+void demarrerNatif();

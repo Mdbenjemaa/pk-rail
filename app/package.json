@@ -10,9 +10,24 @@
     "preview": "vite preview",
     "test": "vitest run",
     "e2e": "playwright test",
-    "check": "npm run lint && npm test && npm run build && npm run e2e"
+    "check": "npm run lint && npm test && npm run build && npm run e2e",
+    "build:natif": "tsc -b && VITE_NATIF=1 vite build && node scripts/carte-natif.mjs dist-natif",
+    "natif": "npm run build:natif && cap sync"
   },
   "dependencies": {
+    "@capacitor-community/keep-awake": "^8.0.1",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/app-launcher": "^8.0.1",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/geolocation": "^8.2.6",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capgo/capacitor-compass": "^8.1.26",
     "fflate": "^0.8.3",
     "maplibre-gl": "^6.19.0",
     "pmtiles": "^4.5.0",
@@ -20,6 +35,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
     "@playwright/test": "^1.65.1",
     "@types/geojson": "^7946.0.16",
     "@types/node": "^24.19.2",

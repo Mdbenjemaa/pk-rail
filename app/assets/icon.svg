@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Icône de PK Rail : voie vue en perspective et plaque « PK » (même dessin que icon-512.png, en grand). -->
+  <rect width="1024" height="1024" fill="#d9480f"/>
+  <g fill="#ffedd5">
+    <rect x="290" y="286" width="440" height="28" rx="14"/>
+    <rect x="220" y="436" width="580" height="28" rx="14"/>
+    <rect x="150" y="586" width="720" height="28" rx="14"/>
+    <rect x="80" y="736" width="860" height="28" rx="14"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="28">
+    <line x1="464" y1="186" x2="322" y2="846"/>
+    <line x1="576" y1="186" x2="706" y2="846"/>
+  </g>
+  <rect x="270" y="400" width="484" height="236" rx="46" fill="#12305a" stroke="#ffffff" stroke-width="12"/>
+  <text x="512" y="592" text-anchor="middle" font-family="Inter" font-weight="800" font-size="200" fill="#ffffff">PK</text>
+</svg>

@@ -6,6 +6,10 @@ import { VitePWA } from 'vite-plugin-pwa';
 const base = process.env.BASE_PATH ?? '/';
 // Aperçu publié sur claude.ai (VITE_PREVIEW=1) : chemins relatifs, sans service worker ni dossier public.
 const preview = process.env.VITE_PREVIEW === '1';
+// Applis iPhone et Android (Capacitor, VITE_NATIF=1) : chemins relatifs, sans service worker, données embarquées,
+// dans dist-natif (jamais publié sur le site par erreur).
+const natif = process.env.VITE_NATIF === '1';
+const sansPwa = preview || natif;
 
 /**
  * Réglage « Taille » (Compact, Normal, Grand) : chaque taille de texte en px des feuilles de style de l'appli
@@ -27,11 +31,11 @@ const echelleTexte = {
 };
 
 export default defineConfig({
-  base: preview ? './' : base,
+  base: sansPwa ? './' : base,
   css: { postcss: { plugins: [echelleTexte] } },
   define: { __BUILD__: JSON.stringify(new Date().toISOString()) },
   build: {
-    ...(preview ? { outDir: 'dist-preview', copyPublicDir: false } : {}),
+    ...(preview ? { outDir: 'dist-preview', copyPublicDir: false } : natif ? { outDir: 'dist-natif' } : {}),
     // MapLibre seul pèse ≈ 1 Mo (290 Ko compressé) : c'est attendu, pas un oubli de découpage.
     chunkSizeWarningLimit: 1100,
     rolldownOptions: {
@@ -49,13 +53,13 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    // Aperçu sans service worker : module d'enregistrement vide.
-    preview && {
+    // Aperçu et applis natives sans service worker : module d'enregistrement vide.
+    sansPwa && {
       name: 'pwa-register-vide',
       resolveId: (id: string) => (id === 'virtual:pwa-register' ? '\0pwa-register-vide' : null),
       load: (id: string) => (id === '\0pwa-register-vide' ? 'export function registerSW() { return () => Promise.resolve(); }' : null),
     },
-    !preview && VitePWA({
+    !sansPwa && VitePWA({
       registerType: 'autoUpdate',
       // Enregistrement fait dans main.tsx : l'appli se recharge seule dès qu'une nouvelle version est installée.
       injectRegister: false,

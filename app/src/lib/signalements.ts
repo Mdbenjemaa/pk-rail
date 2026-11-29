@@ -3,6 +3,8 @@
  * et la position. Gardés uniquement sur le téléphone (IndexedDB, à cause des photos) et envoyés par le
  * partage du téléphone (WhatsApp, SMS, mail…). Aucun serveur.
  */
+import { NATIF } from './env';
+import { partager } from './natif';
 import type { Feature, FeatureCollection } from 'geojson';
 import { fmtLine, fmtPk } from './format';
 import type { LonLat } from './geo';
@@ -166,6 +168,13 @@ export async function shareSignalement(s: Signalement): Promise<Envoi> {
   const title = `Signalement PK Rail · ${typeLabel(s.type)}`;
   const text = signalementText(s);
   const files = s.photos.map((b, i) => new File([b], `signalement-${i + 1}.jpg`, { type: b.type || 'image/jpeg' }));
+  if (NATIF) {
+    try {
+      return (await partager({ title, text, files })) === 'annule' ? 'annule' : files.length ? 'partage' : 'texte';
+    } catch {
+      // Partage natif impossible : on copie le texte, comme sur le site.
+    }
+  }
   try {
     if (files.length && navigator.canShare?.({ files })) {
       await navigator.share({ title, text, files });

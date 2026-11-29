@@ -1,4 +1,4 @@
-import { PREVIEW } from '../lib/env';
+import { NATIF, PREVIEW } from '../lib/env';
 import { appliquerTaille, lireTaille, TAILLES, type Taille } from '../lib/taille';
 import { useState } from 'react';
 import type { Point } from 'geojson';
@@ -311,44 +311,61 @@ export function InfoSheet(p: { manifest: Manifest | null; onClose: () => void })
         (renseignements techniques, consignes, avis) ni les échanges avec l’agent circulation : vérifie toujours sur le
         terrain.
       </div>
-      <h3>Installer sur l’écran d’accueil</h3>
-      <InstallSteps mode={installMode()} />
+      {!NATIF && (
+        <>
+          <h3>Installer sur l’écran d’accueil</h3>
+          <InstallSteps mode={installMode()} />
+        </>
+      )}
       <h3>Version</h3>
       <p className="small">
         Appli du {new Date(__BUILD__).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} · données PK du{' '}
         {p.manifest ? new Date(`${p.manifest.version.slice(0, 10)}T12:00:00`).toLocaleDateString('fr-FR') : '…'}
       </p>
-      <button
-        className="btn wide"
-        onClick={async () => {
-          // Sans réseau, tout jeter laisserait le téléphone sans appli ni données : on refuse.
-          if (!navigator.onLine) {
-            window.alert('Pas de réseau : l’appli et les données gardées sur le téléphone sont conservées. Réessaie avec du réseau.');
-            return;
-          }
-          if (!window.confirm('Recharger l’appli et les données depuis le site ? Les zones gardées pour le hors-ligne seront retéléchargées au fil de l’usage.')) return;
-          // Dépannage : on jette l'appli et les données gardées, puis on recharge depuis le site.
-          try {
-            if ('caches' in globalThis) {
-              for (const k of await caches.keys()) if (k === DATA_CACHE || k === TILES_CACHE || k.startsWith('workbox-precache')) await caches.delete(k);
+      {NATIF ? (
+        <>
+          <h3>Sans réseau</h3>
+          <p className="small">
+            Toutes les données PK et la carte des voies sont dans l’appli : le repérage, le suivi du PK et la carte des
+            voies marchent partout sans réseau. Seul le fond de carte (rues, photo) demande du réseau. Les données se
+            mettent à jour avec l’appli.
+          </p>
+        </>
+      ) : (
+        <>
+        <button
+          className="btn wide"
+          onClick={async () => {
+            // Sans réseau, tout jeter laisserait le téléphone sans appli ni données : on refuse.
+            if (!navigator.onLine) {
+              window.alert('Pas de réseau : l’appli et les données gardées sur le téléphone sont conservées. Réessaie avec du réseau.');
+              return;
             }
-            localStorage.removeItem('pkr-data-version');
-            const regs = (await navigator.serviceWorker?.getRegistrations()) ?? [];
-            await Promise.all(regs.map((r) => r.update().catch(() => undefined)));
-          } finally {
-            location.reload();
-          }
-        }}
-      >
-        Recharger l’appli et les données
-      </button>
-      <p className="muted small">À utiliser si les PK ou l’appli semblent anciens. Il faut du réseau.</p>
-      <h3>Sans réseau</h3>
-      <p className="small">
-        L’appli garde sur le téléphone ce que tu consultes : les données PK sur au moins 20 km autour de chaque
-        repérage, et les morceaux de carte des voies déjà affichés. Sans réseau, le repérage, le suivi du PK et la carte
-        des voies marchent donc là où tu es déjà passé. Le fond de carte (rues, photo) n’est gardé que pour les endroits vus.
-      </p>
+            if (!window.confirm('Recharger l’appli et les données depuis le site ? Les zones gardées pour le hors-ligne seront retéléchargées au fil de l’usage.')) return;
+            // Dépannage : on jette l'appli et les données gardées, puis on recharge depuis le site.
+            try {
+              if ('caches' in globalThis) {
+                for (const k of await caches.keys()) if (k === DATA_CACHE || k === TILES_CACHE || k.startsWith('workbox-precache')) await caches.delete(k);
+              }
+              localStorage.removeItem('pkr-data-version');
+              const regs = (await navigator.serviceWorker?.getRegistrations()) ?? [];
+              await Promise.all(regs.map((r) => r.update().catch(() => undefined)));
+            } finally {
+              location.reload();
+            }
+          }}
+        >
+          Recharger l’appli et les données
+        </button>
+        <p className="muted small">À utiliser si les PK ou l’appli semblent anciens. Il faut du réseau.</p>
+        <h3>Sans réseau</h3>
+        <p className="small">
+          L’appli garde sur le téléphone ce que tu consultes : les données PK sur au moins 20 km autour de chaque
+          repérage, et les morceaux de carte des voies déjà affichés. Sans réseau, le repérage, le suivi du PK et la carte
+          des voies marchent donc là où tu es déjà passé. Le fond de carte (rues, photo) n’est gardé que pour les endroits vus.
+        </p>
+        </>
+      )}
       <h3>Comment le PK est calculé</h3>
       <p>
         Le GPS donne ta position ; l’appli la rattache à la ligne SNCF la plus proche et lit le PK à cet endroit. Les PK le long des lignes sont recalés sur les quelque 63 000 repères dont SNCF
@@ -619,7 +636,7 @@ export function MenuSheet(p: {
         <span>À propos, sources et version</span>
         <Icon name="right" size={20} />
       </button>
-      {mode !== 'installed' && (
+      {!NATIF && mode !== 'installed' && (
         <>
           <div className="field-label">Installer sur l’écran d’accueil</div>
           <InstallSteps mode={mode} />

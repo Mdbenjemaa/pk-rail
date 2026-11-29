@@ -17,7 +17,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { PMTiles, Protocol } from 'pmtiles';
 import { ChunkedSource, DATA_URL, PMTILES_URL, RailTilesSource } from '../lib/data';
 import { angleDiff, setMapBearing, subscribeHeading } from '../lib/heading';
-import { PREVIEW } from '../lib/env';
+import { NATIF, PREVIEW } from '../lib/env';
 import type { LonLat } from '../lib/geo';
 import { FILTERS, type Filters } from '../lib/layers';
 import { buildStyle, glyphProtocol, INTERACTIVE_LAYERS, type Basemap, type Overlays } from './style';
@@ -27,7 +27,7 @@ setWorkerUrl(workerUrl);
 // Protocole PMTiles global, avec une source qui garde les morceaux déjà vus (carte des voies sans réseau).
 const protocol = new Protocol();
 addProtocol('pmtiles', protocol.tile);
-const railSource = PREVIEW ? new ChunkedSource(`${DATA_URL}rail/`) : new RailTilesSource(PMTILES_URL);
+const railSource = PREVIEW || NATIF ? new ChunkedSource(`${DATA_URL}rail/`) : new RailTilesSource(PMTILES_URL);
 if (PREVIEW) addProtocol('glyph', glyphProtocol);
 protocol.add(new PMTiles(railSource));
 
