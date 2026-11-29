@@ -121,7 +121,7 @@ def classify(tags):
     return 'autre', 'Signal', ref
 
 
-# ---------- Dessin de chaque signal (bibliothèque nicolaswurtz/signalisation-rfn-svg, GPL-3.0) ----------
+# ---------- Dessin de chaque signal (dessins faits pour PK Rail : scripts/dessiner_signaux.py) ----------
 RFN_ICONS = {l.strip() for l in open(Path(__file__).resolve().parent / 'rfn_icons.txt') if l.strip() and not l.startswith('#')}
 RFN_MAIN = {'FR:C': 'CARRE', 'FR:CARRE': 'CARRE', 'FR:S': 'S', 'FR:CV': 'CV', 'FR:Cv': 'CV', 'FR:GA': 'GA'}
 RFN_DISTANT = {'FR:A': 'A', 'FR:mirliton': 'MIRLITON1', 'FR:D': 'D'}

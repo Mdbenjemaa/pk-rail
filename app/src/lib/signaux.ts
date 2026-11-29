@@ -1,7 +1,6 @@
 /**
- * Dessins de la signalisation du réseau ferré national :
- * bibliothèque « signalisation-rfn-svg » de Nicolas Wurtz, sous licence GPL-3.0.
- * Planche réduite aux dessins utilisés : scripts/build_signal_assets.py.
+ * Dessins de la signalisation du réseau ferré national, faits pour l'appli d'après la description réglementaire
+ * de chaque signal : scripts/dessiner_signaux.py (planche réduite aux dessins utilisés par les données).
  */
 import { PREVIEW } from './env';
 
@@ -15,6 +14,3 @@ export const SIGNAL_ICONS = !PREVIEW;
 export const slugSignal = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 /** Dessin en grand pour la fiche d'un signal. */
 export const signalImage = (name: string) => `${BASE}fiche/${slugSignal(name)}.png`;
-
-export const RFN_CREDIT = 'Dessins de la signalisation : Nicolas Wurtz, « signalisation-rfn-svg » (licence GPL-3.0)';
-export const RFN_URL = 'https://github.com/nicolaswurtz/signalisation-rfn-svg';

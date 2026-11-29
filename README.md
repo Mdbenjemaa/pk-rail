@@ -25,7 +25,7 @@ sans corrections de PK.
 | Mes accès | Importer une carte d'accès : fichier KML/KMZ/GeoJSON ou lien Google My Maps (y compris le lien court maps.app.goo.gl du bouton Partager). Chaque accès reçoit sa ligne et son PK. Gardé uniquement sur le téléphone. |
 | Taille | Menu › Taille du texte et des boutons : Compact (plus de choses à l'écran), Normal, ou Grand (soleil, gants). Le zoom à deux doigts reste possible. |
 | Couches | Signaux, PN, gares, quais, voies, tunnels, sous-stations, bornes, caractéristiques de ligne ; fond plan, photo aérienne ou aucun. |
-| Signaux dessinés | Carrés, sémaphores, carrés violets, avertissements, mirlitons, TIV avec leur vitesse, pancartes Z et R, chevrons, sectionnement, REV, coupez courant, baissez panto, fin de caténaire… apparaissent sur la carte avec leur vrai dessin (bibliothèque signalisation-rfn-svg) ; en touchant un signal, sa fiche le montre en grand. Les signaux sans dessin connu restent des pastilles de couleur. |
+| Signaux dessinés | Carrés, sémaphores, carrés violets, avertissements, mirlitons, TIV avec leur vitesse, pancartes Z et R, chevrons, sectionnement, REV, coupez courant, baissez panto, fin de caténaire… apparaissent sur la carte avec leur dessin ; en touchant un signal, sa fiche le montre en grand. Les signaux sans dessin connu restent des pastilles de couleur. |
 
 ## Développement
 
@@ -97,11 +97,11 @@ jamais pendant un suivi du PK ou un repérage.
 
 Code sous licence **GPL-3.0** (fichier `LICENSE`).
 
-Les dessins de la signalisation (carrés, sémaphores, avertissements, TIV, pancartes…) viennent de la bibliothèque
-[signalisation-rfn-svg](https://github.com/nicolaswurtz/signalisation-rfn-svg) de Nicolas Wurtz, sous licence GPL-3.0
-(copie dans `app/public/signaux/LICENSE.txt`). Seuls les dessins utilisés par les données sont repris
-(`scripts/build_signal_assets.py`). Chaque signal OpenStreetMap reçoit le nom de son dessin dans la chaîne de données
-(`data-pipeline/build_products.py`, liste `data-pipeline/rfn_icons.txt`).
+Les dessins de la signalisation (carrés, sémaphores, avertissements, TIV, pancartes…) sont faits pour PK Rail
+d'après la description réglementaire de chaque signal (forme, couleurs, feux, inscriptions) : `scripts/dessiner_signaux.py`,
+rendu avec rsvg-convert et la police Roboto. Seuls les dessins utilisés par les données sont mis dans l'appli. Chaque
+signal OpenStreetMap reçoit le nom de son dessin dans la chaîne de données (`data-pipeline/build_products.py`, liste
+`data-pipeline/rfn_icons.txt` produite par `dessiner_signaux.py --liste`).
 
 Données : © SNCF Réseau (open data), © contributeurs OpenStreetMap (ODbL), fond plan OpenFreeMap / OpenMapTiles,
 photo aérienne © IGN.
