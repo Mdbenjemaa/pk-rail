@@ -8,7 +8,7 @@ import type { Acces, AccesSet } from '../lib/acces';
 import { fmtLine, fmtPk } from '../lib/format';
 import { searchAcces } from '../lib/search';
 import { NavLinks } from './TargetSheet';
-import { RFN_CREDIT, RFN_URL, signalImage, SIGNAL_ICONS } from '../lib/signaux';
+import { signalImage, SIGNAL_ICONS } from '../lib/signaux';
 import { InstallSteps, useInstallMode } from './Install';
 import { useDragDown } from './drag';
 import { Icon } from './parts';
@@ -395,13 +395,7 @@ export function InfoSheet(p: { manifest: Manifest | null; onClose: () => void })
           </li>
         ))}
         <li>Fond plan : OpenFreeMap © OpenMapTiles, données © OpenStreetMap. Photo aérienne : © IGN (Licence Ouverte).</li>
-        <li>
-          {RFN_CREDIT} —{' '}
-          <a href={RFN_URL} target="_blank" rel="noreferrer">
-            {RFN_URL.replace(/^https?:\/\//, '')}
-          </a>
-          . L’appli est elle aussi sous licence GPL-3.0.
-        </li>
+        <li>Dessins des signaux faits pour l’appli d’après la réglementation. Code de l’appli sous licence GPL-3.0.</li>
       </ul>
       <p className="muted small">
         Données SNCF Réseau publiées entre 2020 et 2022 : des modifications récentes du réseau peuvent manquer. Version des
