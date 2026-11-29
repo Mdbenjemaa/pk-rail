@@ -18,11 +18,13 @@ concurrency:
 
 jobs:
   ios:
-    # Plusieurs machines macOS : le simulateur dépend de la carte graphique virtuelle de la machine.
+    # Mac Intel : sur les Mac Apple (macos-15, macos-26) de GitHub, la carte graphique virtuelle fait planter le
+    # processus graphique de WebKit dans le simulateur (« GPUProcessCrashedTooManyTimes ») et l'écran reste vide.
+    # Ce n'est pas l'appli : sur Intel, même simulateur et même code, tout s'affiche.
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-15, macos-26, macos-15-intel]
+        runner: [macos-15-intel]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     env:
@@ -55,8 +57,9 @@ jobs:
         continue-on-error: true
         run: |
           brew tap facebook/fb >/dev/null; brew trust facebook/fb || true; brew install facebook/fb/idb-companion
-          pip3 install --break-system-packages fb-idb >/dev/null || pip3 install fb-idb >/dev/null
-          idb --help >/dev/null && echo "idb prêt"
+          python3 -m venv /tmp/idb && /tmp/idb/bin/pip install -q fb-idb
+          echo /tmp/idb/bin >> "$GITHUB_PATH"
+          /tmp/idb/bin/idb --help >/dev/null && echo "idb prêt"
       - name: Lancement dans le simulateur
         run: |
           mkdir -p ../captures/$CAPT

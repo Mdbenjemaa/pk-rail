@@ -29,15 +29,27 @@ if hits:
     print((x1 + x2) // 2, (y1 + y2) // 2)
 PY
 }
+# Position envoyée toutes les 2 s, comme un vrai GPS.
+( while true; do adb emu geo fix 2.56256 48.64362 >/dev/null 2>&1; sleep 2; done ) &
+GEOPID=$!
+# Chaque bouton est cherché plusieurs fois : la page met du temps à s'afficher dans l'émulateur.
+n=2
 for texte in "compris" "me repérer" "utiliser cette position"; do
-  pos=$(toucher "$texte")
-  echo "$texte -> $pos"
+  pos=""
+  for essai in 1 2 3 4 5; do
+    pos=$(toucher "$texte")
+    [ -n "$pos" ] && break
+    sleep 5
+  done
+  echo "$texte -> ${pos:-introuvable}"
   [ -n "$pos" ] && adb shell input tap $pos
-  sleep 6
+  sleep 8
+  adb exec-out screencap -p > "$out/$n-etape.png"
+  n=$((n + 1))
 done
-adb emu geo fix 2.56256 48.64362 || true
-sleep 8
-adb exec-out screencap -p > "$out/2-repere.png"
+sleep 10
+adb exec-out screencap -p > "$out/9-fin.png"
+kill $GEOPID 2>/dev/null || true
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml "$out/ecran.xml" >/dev/null 2>&1
 adb logcat -d | grep -E "Capacitor|chromium|Console" | tail -300 > "$out/journal.txt"
 exit 0

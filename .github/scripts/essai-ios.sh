@@ -31,8 +31,13 @@ PY
 if command -v idb >/dev/null; then
   n=2
   for texte in "compris" "me repérer" "utiliser cette position"; do
-    pos=$(toucher "$texte")
-    echo "$texte -> $pos"
+    pos=""
+    for essai in 1 2 3 4 5; do
+      pos=$(toucher "$texte")
+      [ -n "$pos" ] && break
+      sleep 5
+    done
+    echo "$texte -> ${pos:-introuvable}"
     [ -n "$pos" ] && idb ui tap $pos --udid "$UDID"
     sleep 10
     xcrun simctl io "$UDID" screenshot "$out/$n-etape.png"
@@ -42,7 +47,7 @@ if command -v idb >/dev/null; then
 else
   echo "idb absent : captures sans toucher"
 fi
-sleep 5
+sleep 15
 xcrun simctl io "$UDID" screenshot "$out/9-fin.png"
 kill $LOGPID 2>/dev/null || true
 exit 0
