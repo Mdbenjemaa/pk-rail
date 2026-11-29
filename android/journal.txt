@@ -1,133 +1,172 @@
-11-29 01:30:28.719  2061  2061 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~ibeahhgWJOHSvujbEEAUBQ==/com.google.android.webview-d4fvp-_MHF_x1f5-XU_w7g==/WebViewGoogle.apk): ok
-11-29 01:30:28.734  2061  2146 I chromium: [1129/013028.730208:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
-11-29 01:30:28.737  2061  2146 I chromium: [1129/013028.737127:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
-11-29 01:30:28.845   555   591 I ActivityManager: Start proc 2153:com.google.android.webview:webview_service/u0a151 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
-11-29 01:30:29.075   555   591 I ActivityManager: Start proc 2169:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {fr.pkrail.app/org.chromium.content.app.SandboxedProcessService0:0}
-11-29 01:30:29.425  2169  2169 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-11-29 01:30:29.445  2061  2168 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
-11-29 01:30:29.846  2061  2061 D Capacitor: Starting BridgeActivity
-11-29 01:30:29.883  2061  2061 D Capacitor: Registering plugin instance: CapacitorCookies
-11-29 01:30:29.887  2061  2061 D Capacitor: Registering plugin instance: WebView
-11-29 01:30:29.889  2061  2061 D Capacitor: Registering plugin instance: CapacitorHttp
-11-29 01:30:29.894  2061  2061 D Capacitor: Registering plugin instance: SystemBars
-11-29 01:30:29.899  2061  2061 D Capacitor: Registering plugin instance: KeepAwake
-11-29 01:30:29.903  2061  2061 D Capacitor: Registering plugin instance: App
-11-29 01:30:29.904  2061  2061 D Capacitor: Registering plugin instance: AppLauncher
-11-29 01:30:29.905  2061  2061 D Capacitor: Registering plugin instance: Filesystem
-11-29 01:30:29.906  2061  2061 D Capacitor: Registering plugin instance: Geolocation
-11-29 01:30:29.938  2061  2061 D Capacitor: Registering plugin instance: Haptics
-11-29 01:30:29.940  2061  2061 D Capacitor: Registering plugin instance: Preferences
-11-29 01:30:29.944  2061  2061 D Capacitor: Registering plugin instance: Share
-11-29 01:30:29.958  2061  2061 D Capacitor: Registering plugin instance: SplashScreen
-11-29 01:30:29.965  2061  2061 D Capacitor: Registering plugin instance: CapgoCompass
-11-29 01:30:30.012  2061  2061 W Capacitor: Unable to read file at path public/plugins
-11-29 01:30:30.018  2061  2061 D Capacitor: Loading app at https://localhost
-11-29 01:30:30.068  2061  2061 D Capacitor: App started
-11-29 01:30:30.076  2061  2061 D Capacitor/AppPlugin: Firing change: true
-11-29 01:30:30.079  2061  2061 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
-11-29 01:30:30.079  2061  2061 D Capacitor/AppPlugin: No listeners found for event appStateChange
-11-29 01:30:30.079  2061  2061 D Capacitor: App resumed
-11-29 01:30:30.096  2169  2216 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
-11-29 01:30:30.096  2169  2216 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
-11-29 01:30:30.168  2061  2179 D Capacitor: Handling local request: https://localhost/
-11-29 01:30:30.373  2061  2211 D Capacitor: Handling local request: https://localhost/assets/index-CDrsoopN.js
-11-29 01:30:30.378  2061  2210 D Capacitor: Handling local request: https://localhost/assets/vendor-BAg0uO9K.js
-11-29 01:30:30.378  2061  2179 D Capacitor: Handling local request: https://localhost/assets/maplibre-je4nfoKv.js
-11-29 01:30:30.384  2061  2181 D Capacitor: Handling local request: https://localhost/assets/maplibre-C87xuqIL.css
-11-29 01:30:30.400  2061  2168 D Capacitor: Handling local request: https://localhost/assets/index-CyosvhIg.css
-11-29 01:30:30.441  2169  2216 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
-11-29 01:30:30.880  2169  2216 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
-11-29 01:30:31.113  2061  2179 D Capacitor: Handling local request: https://localhost/assets/dist-Cz4YtGKF.js
-11-29 01:30:31.118  2061  2181 D Capacitor: Handling local request: https://localhost/icon-192.png
-11-29 01:30:31.129  2061  2179 D Capacitor: Handling local request: https://localhost/assets/esm-C3yetwN-.js
-11-29 01:30:31.141  2061  2061 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
-11-29 01:30:31.143  2061  2061 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 10400359, pluginId: Preferences, methodName: keys
-11-29 01:30:31.143  2061  2061 V Capacitor: callback: 10400359, pluginId: Preferences, methodName: keys, methodData: {}
-11-29 01:30:31.157  2061  2061 I Capacitor/Console: File:  - Line 334 - Msg: {"keys":[]}
-11-29 01:30:31.262  2061  2168 D Capacitor: Handling local request: https://localhost/assets/esm-DI2e1aif.js
-11-29 01:30:31.262  2061  2179 D Capacitor: Handling local request: https://localhost/assets/esm-FD4WnSve.js
-11-29 01:30:31.346  2169  2216 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
-11-29 01:30:31.349  2061  2061 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
-11-29 01:30:31.350  2061  2061 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
-11-29 01:30:31.351  2061  2061 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
-11-29 01:30:31.354  2061  2061 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 10400360, pluginId: Preferences, methodName: set
-11-29 01:30:31.354  2061  2061 V Capacitor: callback: 10400360, pluginId: Preferences, methodName: set, methodData: {"key":"pkr-filters","value":"{\"signalements\":true,\"acces\":true,\"pk\":true,\"gares\":true,\"quais\":true,\"voies\":true,\"pn\":true,\"tunnels\":true,\"ouvrages\":false,\"sst\":true,\"carres\":true,\"avert\":false,\"tiv\":true,\"sigelec\":false,\"sigautres\":false,\"vitesse\":false,\"elec\":false}"}
-11-29 01:30:31.356  2061  2061 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 10400361, pluginId: Preferences, methodName: set
-11-29 01:30:31.356  2061  2061 V Capacitor: callback: 10400361, pluginId: Preferences, methodName: set, methodData: {"key":"pkr-basemap","value":"\"plan\""}
-11-29 01:30:31.356  2061  2061 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 10400362, pluginId: Preferences, methodName: set
-11-29 01:30:31.358  2061  2061 V Capacitor: callback: 10400362, pluginId: Preferences, methodName: set, methodData: {"key":"pkr-theme","value":"\"auto\""}
-11-29 01:30:31.372  2061  2061 I Capacitor/Console: File:  - Line 334 - Msg: undefined
-11-29 01:30:31.372  2061  2061 I Capacitor/Console: File:  - Line 334 - Msg: undefined
-11-29 01:30:31.373  2061  2061 I Capacitor/Console: File:  - Line 334 - Msg: undefined
-11-29 01:30:31.373  2061  2061 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
-11-29 01:30:31.373  2061  2061 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
-11-29 01:30:31.373  2061  2061 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 10400363, pluginId: App, methodName: addListener
-11-29 01:30:31.374  2061  2061 V Capacitor: callback: 10400363, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
-11-29 01:30:31.375  2061  2061 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 10400364, pluginId: SplashScreen, methodName: hide
-11-29 01:30:31.376  2061  2061 V Capacitor: callback: 10400364, pluginId: SplashScreen, methodName: hide, methodData: {}
-11-29 01:30:31.388  2061  2061 I Capacitor/Console: File:  - Line 334 - Msg: undefined
-11-29 01:30:31.671  1206  2330 W chromium: [1129/013031.671861:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
-11-29 01:30:34.442  1206  1722 W FontLog : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):4)
-11-29 01:30:35.828  2061  2167 D Capacitor: Handling local request: https://localhost/data/rail/meta.json
-11-29 01:30:35.831  2061  2168 D Capacitor: Handling local request: https://localhost/signaux/rfn.json
-11-29 01:30:35.834  2061  2167 D Capacitor: Handling local request: https://localhost/signaux/rfn.png
-11-29 01:30:35.853  2061  2168 D Capacitor: Handling local request: https://localhost/data/manifest.json
-11-29 01:30:35.879  2061  2167 D Capacitor: Handling local request: https://localhost/assets/maplibre-gl-worker-DddZ4Wha.js
-11-29 01:30:36.339  2061  2167 D Capacitor: Handling local request: https://localhost/data/rail/000.bin
-11-29 01:30:36.344  2169  2216 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
-11-29 01:30:36.614  2061  2061 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
-11-29 01:30:36.622  2061  2061 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 10400365, pluginId: Preferences, methodName: set
-11-29 01:30:36.622  2061  2061 V Capacitor: callback: 10400365, pluginId: Preferences, methodName: set, methodData: {"key":"pkr-data-version","value":"2026-11-23-2"}
-11-29 01:30:36.630  2061  2061 I Capacitor/Console: File:  - Line 334 - Msg: undefined
-11-29 01:30:36.760  2515  2556 D nativeloader: Load /data/app/~~PqSUsNzOD1i_KDmeJfjinQ==/com.android.chrome-S6Uy_7Df5S-xUOxJ_lIjfA==/Chrome.apk!/lib/x86_64/libchromium_android_linker.so using ns clns-8 from class loader (caller=/data/app/~~PqSUsNzOD1i_KDmeJfjinQ==/com.android.chrome-S6Uy_7Df5S-xUOxJ_lIjfA==/Chrome.apk): ok
-11-29 01:30:38.024   555   591 I ActivityManager: Start proc 2619:com.google.android.webview:webview_apk/u0a151 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
-11-29 01:30:38.229   555   657 W JobServiceContext: Sending onNetworkChanged for a job that isn't started. JobStatus{f6decf1 #u0a151/110 com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService u=0 s=10151 NET READY}
-11-29 01:30:38.230  2153  2153 W JobService: onNetworkChanged() not implemented in org.chromium.android_webview.services.AwVariationsSeedFetcher. Must override in a subclass.
-11-29 01:30:38.751   555   851 W JobServiceContext: Sending onNetworkChanged for a job that isn't started. JobStatus{f6decf1 #u0a151/110 com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService u=0 s=10151 NET READY}
-11-29 01:30:39.039  2619  2672 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-636771938:56)
-11-29 01:30:40.417  1517  2756 W chromium: [1129/013040.417155:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
-11-29 01:30:40.417  1517  2756 W chromium: 
-11-29 01:30:44.692  2901  2901 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-11-29 01:30:46.746  2169  2216 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
-11-29 01:30:48.447  3191  3209 D nativeloader: Load /data/app/~~PqSUsNzOD1i_KDmeJfjinQ==/com.android.chrome-S6Uy_7Df5S-xUOxJ_lIjfA==/Chrome.apk!/lib/x86_64/libchromium_android_linker.so using ns clns-8 from class loader (caller=/data/app/~~PqSUsNzOD1i_KDmeJfjinQ==/com.android.chrome-S6Uy_7Df5S-xUOxJ_lIjfA==/Chrome.apk): ok
-11-29 01:30:54.235  3494  3494 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-11-29 01:30:55.933  1517  3534 W chromium: [1129/013055.933134:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
-11-29 01:30:55.933  1517  3534 W chromium: 
-11-29 01:30:56.551  2061  2061 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
-11-29 01:30:56.555  2061  2061 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 10400366, pluginId: Preferences, methodName: set
-11-29 01:30:56.555  2061  2061 V Capacitor: callback: 10400366, pluginId: Preferences, methodName: set, methodData: {"key":"pkr-ack-v1","value":"true"}
-11-29 01:30:56.572  2061  2061 I Capacitor/Console: File:  - Line 334 - Msg: undefined
-11-29 01:30:56.599  1517  1757 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~ibeahhgWJOHSvujbEEAUBQ==/com.google.android.webview-d4fvp-_MHF_x1f5-XU_w7g==/WebViewGoogle.apk): ok
-11-29 01:30:56.637  1517  3579 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
-11-29 01:30:56.637  1517  3579 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
-11-29 01:30:56.819   555   591 I ActivityManager: Start proc 3602:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
-11-29 01:30:56.953  3602  3602 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-11-29 01:31:02.943  1556  3664 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@b7b1445
-11-29 01:31:03.099  3746  3746 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-11-29 01:31:07.184  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
-11-29 01:31:07.184  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
-11-29 01:31:07.184  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.184  3291  3419 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.189  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
-11-29 01:31:07.189  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
-11-29 01:31:07.189  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.189  3291  3419 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.189  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
-11-29 01:31:07.189  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
-11-29 01:31:07.189  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.189  3291  3419 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.192  3291  3419 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-11-29 01:31:07.783  3291  3884 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@948a4bd
-11-29 01:31:09.730  3291  3884 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@a731873
-11-29 01:31:19.613  4050  4050 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-29 01:48:33.477  2569  2569 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~jTWosmc6z9rULEtz1aRRkg==/com.google.android.webview-WR2MlMI5NGTwtBoyP3U1CQ==/WebViewGoogle.apk): ok
+11-29 01:48:33.505  2569  2658 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+11-29 01:48:33.505  2569  2658 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+11-29 01:48:33.834   556   591 I ActivityManager: Start proc 2673:com.google.android.webview:webview_service/u0a151 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+11-29 01:48:34.123   556   591 I ActivityManager: Start proc 2686:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {fr.pkrail.app/org.chromium.content.app.SandboxedProcessService0:0}
+11-29 01:48:34.348  2686  2686 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 01:48:34.581  1549  2723 W chromium: [1129/014834.581678:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+11-29 01:48:34.581  1549  2723 W chromium: 
+11-29 01:48:34.676  2569  2569 D Capacitor: Starting BridgeActivity
+11-29 01:48:34.739  2569  2569 D Capacitor: Registering plugin instance: CapacitorCookies
+11-29 01:48:34.750  2569  2569 D Capacitor: Registering plugin instance: WebView
+11-29 01:48:34.752  2569  2569 D Capacitor: Registering plugin instance: CapacitorHttp
+11-29 01:48:34.757  2569  2569 D Capacitor: Registering plugin instance: SystemBars
+11-29 01:48:34.762  2569  2569 D Capacitor: Registering plugin instance: KeepAwake
+11-29 01:48:34.766  2569  2569 D Capacitor: Registering plugin instance: App
+11-29 01:48:34.768  2569  2569 D Capacitor: Registering plugin instance: AppLauncher
+11-29 01:48:34.779  2569  2569 D Capacitor: Registering plugin instance: Filesystem
+11-29 01:48:34.783  2569  2569 D Capacitor: Registering plugin instance: Geolocation
+11-29 01:48:34.858  2569  2569 D Capacitor: Registering plugin instance: Haptics
+11-29 01:48:34.864  2569  2569 D Capacitor: Registering plugin instance: Preferences
+11-29 01:48:34.872  2569  2569 D Capacitor: Registering plugin instance: Share
+11-29 01:48:34.932  2569  2569 D Capacitor: Registering plugin instance: SplashScreen
+11-29 01:48:34.944  2569  2569 D Capacitor: Registering plugin instance: CapgoCompass
+11-29 01:48:35.027  2569  2569 W Capacitor: Unable to read file at path public/plugins
+11-29 01:48:35.043  2569  2569 D Capacitor: Loading app at https://localhost
+11-29 01:48:35.158  2569  2569 D Capacitor: App started
+11-29 01:48:35.183  2569  2569 D Capacitor/AppPlugin: Firing change: true
+11-29 01:48:35.183  2569  2569 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+11-29 01:48:35.183  2569  2569 D Capacitor/AppPlugin: No listeners found for event appStateChange
+11-29 01:48:35.184  2569  2569 D Capacitor: App resumed
+11-29 01:48:35.234  2569  2679 D Capacitor: Handling local request: https://localhost/
+11-29 01:48:35.330  2686  2729 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+11-29 01:48:35.330  2686  2729 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+11-29 01:48:35.515   556   591 I ActivityManager: Start proc 2812:com.google.android.webview:webview_apk/u0a151 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+11-29 01:48:35.788  2569  2682 D Capacitor: Handling local request: https://localhost/assets/index-BzG9gTBu.js
+11-29 01:48:35.793  2569  2685 D Capacitor: Handling local request: https://localhost/assets/vendor-BAg0uO9K.js
+11-29 01:48:35.813  2569  2681 D Capacitor: Handling local request: https://localhost/assets/maplibre-je4nfoKv.js
+11-29 01:48:35.822  2569  2717 D Capacitor: Handling local request: https://localhost/assets/maplibre-C87xuqIL.css
+11-29 01:48:35.829  2569  2677 D Capacitor: Handling local request: https://localhost/assets/index-CyosvhIg.css
+11-29 01:48:35.873  2569  2569 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+11-29 01:48:35.874  2569  2569 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+11-29 01:48:35.874  2569  2569 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+11-29 01:48:35.968  2686  2729 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+11-29 01:48:37.157  2812  2869 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-636771938:56)
+11-29 01:48:37.426  2686  2729 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-29 01:48:38.085  2569  2677 D Capacitor: Handling local request: https://localhost/assets/dist-Cz4YtGKF.js
+11-29 01:48:38.135  2569  2681 D Capacitor: Handling local request: https://localhost/icon-192.png
+11-29 01:48:38.145  2686  2729 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-29 01:48:38.147  2569  2677 D Capacitor: Handling local request: https://localhost/assets/esm-C3yetwN-.js
+11-29 01:48:38.174  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:48:38.192  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554458, pluginId: Preferences, methodName: keys
+11-29 01:48:38.193  2569  2569 V Capacitor: callback: 81554458, pluginId: Preferences, methodName: keys, methodData: {}
+11-29 01:48:38.205  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: {"keys":[]}
+11-29 01:48:38.217  2569  2677 D Capacitor: Handling local request: https://localhost/assets/esm-DI2e1aif.js
+11-29 01:48:38.226  2569  2681 D Capacitor: Handling local request: https://localhost/assets/esm-FD4WnSve.js
+11-29 01:48:38.335  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:48:38.336  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554459, pluginId: Preferences, methodName: set
+11-29 01:48:38.337  2569  2569 V Capacitor: callback: 81554459, pluginId: Preferences, methodName: set, methodData: {"key":"pkr-filters","value":"{\"signalements\":true,\"acces\":true,\"pk\":true,\"gares\":true,\"quais\":true,\"voies\":true,\"pn\":true,\"tunnels\":true,\"ouvrages\":false,\"sst\":true,\"carres\":true,\"avert\":false,\"tiv\":true,\"sigelec\":false,\"sigautres\":false,\"vitesse\":false,\"elec\":false}"}
+11-29 01:48:38.341  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:48:38.344  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554460, pluginId: Preferences, methodName: set
+11-29 01:48:38.346  2569  2569 V Capacitor: callback: 81554460, pluginId: Preferences, methodName: set, methodData: {"key":"pkr-basemap","value":"\"plan\""}
+11-29 01:48:38.356  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:48:38.361  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554461, pluginId: Preferences, methodName: set
+11-29 01:48:38.361  2569  2569 V Capacitor: callback: 81554461, pluginId: Preferences, methodName: set, methodData: {"key":"pkr-theme","value":"\"auto\""}
+11-29 01:48:38.399  2686  2729 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-29 01:48:38.417  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+11-29 01:48:38.417  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+11-29 01:48:38.417  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+11-29 01:48:38.425  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:48:38.425  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:48:38.428  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554462, pluginId: App, methodName: addListener
+11-29 01:48:38.428  2569  2569 V Capacitor: callback: 81554462, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+11-29 01:48:38.436  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554463, pluginId: SplashScreen, methodName: hide
+11-29 01:48:38.436  2569  2569 V Capacitor: callback: 81554463, pluginId: SplashScreen, methodName: hide, methodData: {}
+11-29 01:48:38.443  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+11-29 01:48:38.624  2569  2677 D Capacitor: Handling local request: https://localhost/data/manifest.json
+11-29 01:48:38.744  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:48:38.747  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554464, pluginId: Preferences, methodName: set
+11-29 01:48:38.750  2569  2569 V Capacitor: callback: 81554464, pluginId: Preferences, methodName: set, methodData: {"key":"pkr-data-version","value":"2026-11-23-2"}
+11-29 01:48:38.769  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+11-29 01:48:44.482  2569  2677 D Capacitor: Handling local request: https://localhost/data/rail/meta.json
+11-29 01:48:44.589  2569  2679 D Capacitor: Handling local request: https://localhost/signaux/rfn.json
+11-29 01:48:44.589  2569  2679 D Capacitor: Handling local request: https://localhost/signaux/rfn.png
+11-29 01:48:44.616  2569  2681 D Capacitor: Handling local request: https://localhost/assets/maplibre-gl-worker-DddZ4Wha.js
+11-29 01:48:45.326  2569  2677 D Capacitor: Handling local request: https://localhost/data/rail/000.bin
+11-29 01:48:47.268  2569  2677 D Capacitor: Handling local request: https://localhost/fonts/Noto%20Sans%20Italic/0-255.pbf
+11-29 01:48:47.276  2569  2677 D Capacitor: Handling local request: https://localhost/fonts/Noto%20Sans%20Regular/0-255.pbf
+11-29 01:48:47.276  2569  2677 D Capacitor: Handling local request: https://localhost/fonts/Noto%20Sans%20Bold/0-255.pbf
+11-29 01:48:49.241  3283  3283 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-29 01:48:51.491  2686  2729 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-29 01:48:56.701  1549  3565 W chromium: [1129/014856.701620:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+11-29 01:48:56.701  1549  3565 W chromium: 
+11-29 01:48:57.847  1549  1837 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~jTWosmc6z9rULEtz1aRRkg==/com.google.android.webview-WR2MlMI5NGTwtBoyP3U1CQ==/WebViewGoogle.apk): ok
+11-29 01:48:57.863  1549  3586 I chromium: [1129/014857.862499:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+11-29 01:48:57.864  1549  3586 I chromium: [1129/014857.864145:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+11-29 01:48:58.097   556  1713 I ActivityManager: Start proc 3596:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+11-29 01:48:58.263  3596  3596 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 01:48:58.286  3576  3576 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-29 01:49:00.629  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:49:00.631  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554465, pluginId: Preferences, methodName: set
+11-29 01:49:00.631  2569  2569 V Capacitor: callback: 81554465, pluginId: Preferences, methodName: set, methodData: {"key":"pkr-ack-v1","value":"true"}
+11-29 01:49:00.651  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+11-29 01:49:10.196  3930  3930 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-29 01:49:10.571  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+11-29 01:49:10.571  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+11-29 01:49:10.571  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-29 01:49:10.571  3343  3535 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-29 01:49:10.595  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+11-29 01:49:10.595  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+11-29 01:49:10.595  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-29 01:49:10.595  3343  3535 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-29 01:49:10.596  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+11-29 01:49:10.596  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+11-29 01:49:10.596  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-29 01:49:10.596  3343  3535 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-29 01:49:10.600  3343  3535 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-29 01:49:11.363  3343  3502 W .apps.messaging: Verification of org.chromium.net.ExperimentalBidirectionalStream$Builder m.kh.addRequestAnnotation(java.lang.Object) took 120.301ms (224.44 bytecodes/s) (2952B approximate peak alloc)
+11-29 01:49:11.719  3343  3964 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@69ec3d4
+11-29 01:49:12.902  2569  2677 D Capacitor: Handling local request: https://localhost/assets/esm-DGMWnvCJ.js
+11-29 01:49:12.918  2569  2681 D Capacitor: Handling local request: https://localhost/assets/esm-Css40PSs.js
+11-29 01:49:13.029  2686  2729 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-29 01:49:13.107  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:49:13.110  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:49:13.112  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554466, pluginId: CapgoCompass, methodName: checkPermissions
+11-29 01:49:13.112  2569  2569 V Capacitor: callback: 81554466, pluginId: CapgoCompass, methodName: checkPermissions, methodData: {}
+11-29 01:49:13.115  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554467, pluginId: Geolocation, methodName: checkPermissions
+11-29 01:49:13.115  2569  2569 V Capacitor: callback: 81554467, pluginId: Geolocation, methodName: checkPermissions, methodData: {}
+11-29 01:49:13.120  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: {"compass":"granted"}
+11-29 01:49:13.137  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:49:13.137  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:49:13.144  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554468, pluginId: CapgoCompass, methodName: addListener
+11-29 01:49:13.146  2569  2569 V Capacitor: callback: 81554468, pluginId: CapgoCompass, methodName: addListener, methodData: {"eventName":"headingChange"}
+11-29 01:49:13.146  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554469, pluginId: CapgoCompass, methodName: startListening
+11-29 01:49:13.146  2569  2569 V Capacitor: callback: 81554469, pluginId: CapgoCompass, methodName: startListening, methodData: {"minInterval":100,"minHeadingChange":1}
+11-29 01:49:13.225  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: {"coarseLocation":"granted","location":"granted"}
+11-29 01:49:13.227  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:49:13.228  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554470, pluginId: Geolocation, methodName: watchPosition
+11-29 01:49:13.230  2569  2569 V Capacitor: callback: 81554470, pluginId: Geolocation, methodName: watchPosition, methodData: {"enableHighAccuracy":true,"timeout":20000,"maximumAge":0}
+11-29 01:49:13.277  2569  2569 V Capacitor/CapgoCompassPlugin: Notifying listeners for event headingChange
+11-29 01:49:13.291  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: {"value":270}
+11-29 01:49:13.300  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+11-29 01:49:13.529  2569  2569 V Capacitor/CapgoCompassPlugin: Notifying listeners for event headingChange
+11-29 01:49:13.868  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: {"value":0}
+11-29 01:49:14.508  1381  3740 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@43e834d
+11-29 01:49:15.365  3343  3964 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@f49cf13
+11-29 01:49:18.175  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: {"timestamp":1795916958020,"coords":{"latitude":48.6436183,"longitude":2.5625583,"accuracy":5,"altitude":0,"altitudeAccuracy":0.5,"speed":0,"heading":2.341278,"magneticHeading":0,"trueHeading":2.341278,"headingAccuracy":10}}
+11-29 01:49:19.500  2569  2569 W Capacitor/Console: File: https://localhost/assets/maplibre-je4nfoKv.js - Line 1 - Msg: Image "pkr-faisceau" could not be loaded. Please make sure you have added the image before it is needed with map.addImage(), resolved it with map.setMissingStyleImageResolver(), or included it in a "sprite" property in your style.
+11-29 01:49:21.644  4073  4073 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-29 01:49:23.797  2569  2569 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+11-29 01:49:23.798  2569  2569 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 81554471, pluginId: Geolocation, methodName: clearWatch
+11-29 01:49:23.800  2569  2569 V Capacitor: callback: 81554471, pluginId: Geolocation, methodName: clearWatch, methodData: {"id":"81554470"}
+11-29 01:49:23.831  2569  2677 D Capacitor: Handling local request: https://localhost/data/cells/10_194.json?v=2026-11-23-2
+11-29 01:49:23.887  2569  2569 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+11-29 01:49:23.944  2569  2677 D Capacitor: Handling local request: https://localhost/data/lines/830000.json?v=2026-11-23-2
+11-29 01:49:24.158  2686  2729 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-29 01:49:24.301  2569  2677 D Capacitor: Handling local request: https://localhost/signaux/fiche/carre.png
+11-29 01:49:24.440  2569  2677 D Capacitor: Handling local request: https://localhost/data/rail/119.bin
+11-29 01:49:24.617  2569  2569 W Capacitor/Console: File: https://localhost/assets/maplibre-gl-worker-DddZ4Wha.js - Line 6 - Msg: layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false.
+11-29 01:49:24.636  2569  2569 W Capacitor/Console: File: https://localhost/assets/maplibre-gl-worker-DddZ4Wha.js - Line 6 - Msg: layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false.
+11-29 01:49:24.636  2569  2569 W Capacitor/Console: File: https://localhost/assets/maplibre-gl-worker-DddZ4Wha.js - Line 6 - Msg: layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false.
+11-29 01:49:42.442  4248  4248 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
