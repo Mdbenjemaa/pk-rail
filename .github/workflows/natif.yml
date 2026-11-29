@@ -44,6 +44,12 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Outil de toucher pour le simulateur (idb)
+        continue-on-error: true
+        run: |
+          brew tap facebook/fb >/dev/null && brew install idb-companion >/dev/null
+          pip3 install --break-system-packages fb-idb >/dev/null || pip3 install fb-idb >/dev/null
+          idb --help >/dev/null && echo "idb prêt"
       - name: Lancement dans le simulateur
         run: |
           mkdir -p ../captures/ios
@@ -60,12 +66,7 @@ jobs:
           xcrun simctl install "$UDID" "$APP"
           xcrun simctl privacy "$UDID" grant location fr.pkrail.app || true
           xcrun simctl location "$UDID" set 48.64362,2.56256 || true
-          xcrun simctl spawn "$UDID" log stream --style compact --predicate 'process == "App"' > ../captures/ios/journal.txt 2>&1 &
-          xcrun simctl launch "$UDID" fr.pkrail.app
-          sleep 12
-          xcrun simctl io "$UDID" screenshot ../captures/ios/1-lancement.png
-          sleep 3
-          kill %1 || true
+          bash ../.github/scripts/essai-ios.sh "$UDID"
           xcrun simctl list devices | grep Booted > ../captures/ios/appareil.txt
       - name: Captures dans la branche natif-captures
         if: always()

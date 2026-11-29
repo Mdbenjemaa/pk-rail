@@ -20,15 +20,16 @@ toucher() {
   python3 - "$1" <<'PY'
 import re, sys, xml.etree.ElementTree as ET
 want = sys.argv[1].lower()
-for n in ET.parse('/tmp/ui.xml').iter('node'):
-    t = (n.get('text') or '') + ' ' + (n.get('content-desc') or '')
-    if want in t.lower():
-        x1, y1, x2, y2 = map(int, re.findall(r'\d+', n.get('bounds')))
-        print((x1 + x2) // 2, (y1 + y2) // 2)
-        break
+nodes = list(ET.parse('/tmp/ui.xml').iter('node'))
+def texte(n): return [(n.get('text') or '').strip().lower(), (n.get('content-desc') or '').strip().lower()]
+# D'abord un bouton dont le texte est exactement celui cherché, puis un texte qui le contient.
+hits = [n for n in nodes if want in texte(n)] or [n for n in nodes if any(want in t for t in texte(n))]
+if hits:
+    x1, y1, x2, y2 = map(int, re.findall(r'\d+', hits[0].get('bounds')))
+    print((x1 + x2) // 2, (y1 + y2) // 2)
 PY
 }
-for texte in "compris" "Me repérer" "Utiliser cette position"; do
+for texte in "j’ai compris" "me repérer" "utiliser cette position"; do
   pos=$(toucher "$texte")
   echo "$texte -> $pos"
   [ -n "$pos" ] && adb shell input tap $pos

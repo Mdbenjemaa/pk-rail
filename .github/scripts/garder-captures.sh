@@ -6,8 +6,12 @@ quoi="$1"
 cp -r captures /tmp/captures-essai
 git config user.name "essai-natif"
 git config user.email "essai-natif@users.noreply.github.com"
-git fetch -q origin natif-captures 2>/dev/null && git checkout -q -B natif-captures origin/natif-captures || git checkout -q --orphan natif-captures
-git rm -rq --cached . >/dev/null 2>&1 || true
+if git fetch -q origin natif-captures 2>/dev/null; then
+  git checkout -q -f -B natif-captures origin/natif-captures
+else
+  git checkout -q --orphan natif-captures
+  git rm -rqf --cached . >/dev/null 2>&1 || true
+fi
 rm -rf "$quoi"
 cp -r "/tmp/captures-essai/$quoi" "$quoi"
 git add "$quoi"
