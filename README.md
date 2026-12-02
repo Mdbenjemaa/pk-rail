@@ -68,7 +68,8 @@ jamais pendant un suivi du PK ou un repérage.
 
 ## Licence
 
-Code sous licence **GPL-3.0** (fichier `LICENSE`).
+**Tous droits réservés** (fichier `LICENSE`) : le code est visible, mais il ne peut être ni copié, ni modifié,
+ni réutilisé sans l'accord écrit de l'auteur.
 
 Les dessins de la signalisation (carrés, sémaphores, avertissements, TIV, pancartes…) sont faits pour PK Rail
 d'après la description réglementaire de chaque signal (forme, couleurs, feux, inscriptions) : `scripts/dessiner_signaux.py`,

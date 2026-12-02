@@ -395,7 +395,7 @@ export function InfoSheet(p: { manifest: Manifest | null; onClose: () => void })
           </li>
         ))}
         <li>Fond plan : OpenFreeMap © OpenMapTiles, données © OpenStreetMap. Photo aérienne : © IGN (Licence Ouverte).</li>
-        <li>Dessins des signaux faits pour l’appli d’après la réglementation. Code de l’appli sous licence GPL-3.0.</li>
+        <li>Dessins des signaux faits pour l’appli d’après la réglementation. Appli et code : tous droits réservés.</li>
       </ul>
       <p className="muted small">
         Données SNCF Réseau publiées entre 2020 et 2022 : des modifications récentes du réseau peuvent manquer. Version des
